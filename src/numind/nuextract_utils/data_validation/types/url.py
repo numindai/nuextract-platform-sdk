@@ -45,7 +45,9 @@ class URL(SemanticType):
 
     An IRI extends the URI syntax defined in RFC 3986 by allowing Unicode characters
     beyond the ASCII set. It can identify resources using schemes such as HTTP, HTTPS,
-    FTP, or mailto.
+    FTP, or mailto. A valid URL should necessarily have a protocol. If in an input
+    document a web URL to extract has no protocol, it should be extracted with the
+    default "https" protocol.
 
     Components:
     1. Scheme: protocol identifier, e.g., "http", "https", "ftp".

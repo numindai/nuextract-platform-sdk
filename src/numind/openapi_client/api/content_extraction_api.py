@@ -351,6 +351,23 @@ class ContentExtractionApi:
                 description="Model temperature. Controls output diversity. Ranges between 0 and 2."
             ),
         ] = None,
+        top_p: Annotated[
+            Optional[
+                Union[
+                    Annotated[float, Field(le=1.0, strict=True, ge=0.5)],
+                    Annotated[int, Field(le=1, strict=True, ge=1)],
+                ]
+            ],
+            Field(
+                description="Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive."
+            ),
+        ] = None,
+        top_k: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit."
+            ),
+        ] = None,
         rasterization_dpi: Annotated[
             Optional[StrictStr],
             Field(
@@ -415,7 +432,7 @@ class ContentExtractionApi:
         """
         post_api_content_extraction_jobs
 
-          Extract content from the provided file in markdown format as an async job.  The response contains extracted markdown together with the reasoning trace.  The model only accepts images. Therefore, some files are converted to images -  the **rasterizationDPI** parameter controls their resolution.   #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the inference result.  The ***result*** field contains the extracted markdown. The ***thinking*** field contains the reasoning trace.  If one of the fields ***result*** or ***thinking*** is empty, the ***rawResponse*** field contains the raw model output.  and an HTTP code 206 is returned.      #### Settings: Request settings override the project settings when `projectId` is provided; otherwise omitted settings use platform defaults. Platform defaults: temperature 0.8, rasterization DPI `automatic`, output token budget 20000, thinking enabled, thinking token budget 15000, loop detection enabled, and random seed `2022`.
+          Extract content from the provided file in markdown format as an async job.  The response contains extracted markdown together with the reasoning trace.  The model only accepts images. Therefore, some files are converted to images -  the **rasterizationDPI** parameter controls their resolution.   #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the inference result.  The ***result*** field contains the extracted markdown. The ***thinking*** field contains the reasoning trace.  If one of the fields ***result*** or ***thinking*** is empty, the ***rawResponse*** field contains the raw model output.  and an HTTP code 206 is returned.      #### Settings: Request settings override the project settings when `projectId` is provided; otherwise omitted settings use platform defaults. Platform defaults: temperature 0.8, Top P 0.95, Top K 20, rasterization DPI `automatic`, output token budget 20000, thinking enabled, thinking token budget 15000, loop detection enabled, and random seed `2022`.
 
         :param file: (required)
         :type file: bytes
@@ -425,6 +442,10 @@ class ContentExtractionApi:
         :type project_id: str
         :param temperature: Model temperature. Controls output diversity. Ranges between 0 and 2.
         :type temperature: float
+        :param top_p: Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive.
+        :type top_p: float
+        :param top_k: Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit.
+        :type top_k: str
         :param rasterization_dpi: Resolution used to convert formatted documents (PDFs, etc.) to images, in dots per inch. Use 'automatic' or an integer between 1 and 600. Numeric strings are also accepted. Ignored for files that are already images or text.
         :type rasterization_dpi: str
         :param max_output_tokens: Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled.
@@ -469,6 +490,8 @@ class ContentExtractionApi:
             x_organization_id=x_organization_id,
             project_id=project_id,
             temperature=temperature,
+            top_p=top_p,
+            top_k=top_k,
             rasterization_dpi=rasterization_dpi,
             max_output_tokens=max_output_tokens,
             enable_thinking=enable_thinking,
@@ -523,6 +546,23 @@ class ContentExtractionApi:
             ],
             Field(
                 description="Model temperature. Controls output diversity. Ranges between 0 and 2."
+            ),
+        ] = None,
+        top_p: Annotated[
+            Optional[
+                Union[
+                    Annotated[float, Field(le=1.0, strict=True, ge=0.5)],
+                    Annotated[int, Field(le=1, strict=True, ge=1)],
+                ]
+            ],
+            Field(
+                description="Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive."
+            ),
+        ] = None,
+        top_k: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit."
             ),
         ] = None,
         rasterization_dpi: Annotated[
@@ -589,7 +629,7 @@ class ContentExtractionApi:
         """
         post_api_content_extraction_jobs
 
-          Extract content from the provided file in markdown format as an async job.  The response contains extracted markdown together with the reasoning trace.  The model only accepts images. Therefore, some files are converted to images -  the **rasterizationDPI** parameter controls their resolution.   #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the inference result.  The ***result*** field contains the extracted markdown. The ***thinking*** field contains the reasoning trace.  If one of the fields ***result*** or ***thinking*** is empty, the ***rawResponse*** field contains the raw model output.  and an HTTP code 206 is returned.      #### Settings: Request settings override the project settings when `projectId` is provided; otherwise omitted settings use platform defaults. Platform defaults: temperature 0.8, rasterization DPI `automatic`, output token budget 20000, thinking enabled, thinking token budget 15000, loop detection enabled, and random seed `2022`.
+          Extract content from the provided file in markdown format as an async job.  The response contains extracted markdown together with the reasoning trace.  The model only accepts images. Therefore, some files are converted to images -  the **rasterizationDPI** parameter controls their resolution.   #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the inference result.  The ***result*** field contains the extracted markdown. The ***thinking*** field contains the reasoning trace.  If one of the fields ***result*** or ***thinking*** is empty, the ***rawResponse*** field contains the raw model output.  and an HTTP code 206 is returned.      #### Settings: Request settings override the project settings when `projectId` is provided; otherwise omitted settings use platform defaults. Platform defaults: temperature 0.8, Top P 0.95, Top K 20, rasterization DPI `automatic`, output token budget 20000, thinking enabled, thinking token budget 15000, loop detection enabled, and random seed `2022`.
 
         :param file: (required)
         :type file: bytes
@@ -599,6 +639,10 @@ class ContentExtractionApi:
         :type project_id: str
         :param temperature: Model temperature. Controls output diversity. Ranges between 0 and 2.
         :type temperature: float
+        :param top_p: Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive.
+        :type top_p: float
+        :param top_k: Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit.
+        :type top_k: str
         :param rasterization_dpi: Resolution used to convert formatted documents (PDFs, etc.) to images, in dots per inch. Use 'automatic' or an integer between 1 and 600. Numeric strings are also accepted. Ignored for files that are already images or text.
         :type rasterization_dpi: str
         :param max_output_tokens: Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled.
@@ -643,6 +687,8 @@ class ContentExtractionApi:
             x_organization_id=x_organization_id,
             project_id=project_id,
             temperature=temperature,
+            top_p=top_p,
+            top_k=top_k,
             rasterization_dpi=rasterization_dpi,
             max_output_tokens=max_output_tokens,
             enable_thinking=enable_thinking,
@@ -697,6 +743,23 @@ class ContentExtractionApi:
             ],
             Field(
                 description="Model temperature. Controls output diversity. Ranges between 0 and 2."
+            ),
+        ] = None,
+        top_p: Annotated[
+            Optional[
+                Union[
+                    Annotated[float, Field(le=1.0, strict=True, ge=0.5)],
+                    Annotated[int, Field(le=1, strict=True, ge=1)],
+                ]
+            ],
+            Field(
+                description="Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive."
+            ),
+        ] = None,
+        top_k: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit."
             ),
         ] = None,
         rasterization_dpi: Annotated[
@@ -763,7 +826,7 @@ class ContentExtractionApi:
         """
         post_api_content_extraction_jobs
 
-          Extract content from the provided file in markdown format as an async job.  The response contains extracted markdown together with the reasoning trace.  The model only accepts images. Therefore, some files are converted to images -  the **rasterizationDPI** parameter controls their resolution.   #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the inference result.  The ***result*** field contains the extracted markdown. The ***thinking*** field contains the reasoning trace.  If one of the fields ***result*** or ***thinking*** is empty, the ***rawResponse*** field contains the raw model output.  and an HTTP code 206 is returned.      #### Settings: Request settings override the project settings when `projectId` is provided; otherwise omitted settings use platform defaults. Platform defaults: temperature 0.8, rasterization DPI `automatic`, output token budget 20000, thinking enabled, thinking token budget 15000, loop detection enabled, and random seed `2022`.
+          Extract content from the provided file in markdown format as an async job.  The response contains extracted markdown together with the reasoning trace.  The model only accepts images. Therefore, some files are converted to images -  the **rasterizationDPI** parameter controls their resolution.   #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the inference result.  The ***result*** field contains the extracted markdown. The ***thinking*** field contains the reasoning trace.  If one of the fields ***result*** or ***thinking*** is empty, the ***rawResponse*** field contains the raw model output.  and an HTTP code 206 is returned.      #### Settings: Request settings override the project settings when `projectId` is provided; otherwise omitted settings use platform defaults. Platform defaults: temperature 0.8, Top P 0.95, Top K 20, rasterization DPI `automatic`, output token budget 20000, thinking enabled, thinking token budget 15000, loop detection enabled, and random seed `2022`.
 
         :param file: (required)
         :type file: bytes
@@ -773,6 +836,10 @@ class ContentExtractionApi:
         :type project_id: str
         :param temperature: Model temperature. Controls output diversity. Ranges between 0 and 2.
         :type temperature: float
+        :param top_p: Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive.
+        :type top_p: float
+        :param top_k: Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit.
+        :type top_k: str
         :param rasterization_dpi: Resolution used to convert formatted documents (PDFs, etc.) to images, in dots per inch. Use 'automatic' or an integer between 1 and 600. Numeric strings are also accepted. Ignored for files that are already images or text.
         :type rasterization_dpi: str
         :param max_output_tokens: Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled.
@@ -817,6 +884,8 @@ class ContentExtractionApi:
             x_organization_id=x_organization_id,
             project_id=project_id,
             temperature=temperature,
+            top_p=top_p,
+            top_k=top_k,
             rasterization_dpi=rasterization_dpi,
             max_output_tokens=max_output_tokens,
             enable_thinking=enable_thinking,
@@ -848,6 +917,8 @@ class ContentExtractionApi:
         x_organization_id,
         project_id,
         temperature,
+        top_p,
+        top_k,
         rasterization_dpi,
         max_output_tokens,
         enable_thinking,
@@ -883,6 +954,12 @@ class ContentExtractionApi:
 
         if temperature is not None:
             _query_params.append(("temperature", temperature))
+
+        if top_p is not None:
+            _query_params.append(("topP", top_p))
+
+        if top_k is not None:
+            _query_params.append(("topK", top_k))
 
         if rasterization_dpi is not None:
             _query_params.append(("rasterizationDPI", rasterization_dpi))

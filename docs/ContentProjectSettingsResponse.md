@@ -7,6 +7,8 @@ Project settings.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **temperature** | **float** | Model temperature. Controls output diversity. Ranges between 0 and 2. | 
+**top_p** | **float** | Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive. | 
+**top_k** | [**ContentProjectSettingsResponseTopK**](ContentProjectSettingsResponseTopK.md) |  | 
 **rasterization_dpi** | [**ContentProjectSettingsResponseRasterizationDPI**](ContentProjectSettingsResponseRasterizationDPI.md) |  | 
 **max_output_tokens** | **str** | Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled. | 
 **enable_thinking** | **bool** | Enable thinking/reasoning. | 

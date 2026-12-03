@@ -31,6 +31,11 @@ class StructuredInferenceExample(BaseModel):
         description="Unique example identifier, when backed by a saved project example.",
         alias="exampleId",
     )
+    example_index: Optional[StrictInt] = Field(
+        default=None,
+        description="Zero-based index in the original projectless input examples. Absent for project-based examples and older results without a recorded index.",
+        alias="exampleIndex",
+    )
     example_name: StrictStr = Field(
         description="Example name (filename if any, or the beginning of the text).",
         alias="exampleName",
@@ -43,6 +48,7 @@ class StructuredInferenceExample(BaseModel):
     )
     __properties: ClassVar[List[str]] = [
         "exampleId",
+        "exampleIndex",
         "exampleName",
         "tokensCount",
         "similarity",
@@ -100,6 +106,7 @@ class StructuredInferenceExample(BaseModel):
         _obj = cls.model_validate(
             {
                 "exampleId": obj.get("exampleId"),
+                "exampleIndex": obj.get("exampleIndex"),
                 "exampleName": obj.get("exampleName"),
                 "tokensCount": obj.get("tokensCount"),
                 "similarity": obj.get("similarity"),

@@ -20,6 +20,10 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from pydantic_core import to_jsonable_python
 from typing_extensions import Self
 
+from numind.models.content_project_settings_response_top_k import (
+    ContentProjectSettingsResponseTopK,
+)
+
 
 class LocalizationSettings(BaseModel):
     """
@@ -39,11 +43,22 @@ class LocalizationSettings(BaseModel):
     )
     loop_detection: Optional[StrictBool] = Field(default=None, alias="loopDetection")
     random_seed: Optional[StrictStr] = Field(default=None, alias="randomSeed")
+    top_p: Optional[
+        Union[
+            Annotated[float, Field(le=1.0, strict=True, ge=0.5)],
+            Annotated[int, Field(le=1, strict=True, ge=1)],
+        ]
+    ] = Field(default=None, alias="topP")
+    top_k: Optional[ContentProjectSettingsResponseTopK] = Field(
+        default=None, alias="topK"
+    )
     __properties: ClassVar[List[str]] = [
         "temperature",
         "maxOutputTokens",
         "loopDetection",
         "randomSeed",
+        "topP",
+        "topK",
     ]
 
     model_config = ConfigDict(
@@ -84,6 +99,9 @@ class LocalizationSettings(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of top_k
+        if self.top_k:
+            _dict["topK"] = self.top_k.to_dict()
         return _dict
 
     @classmethod
@@ -101,6 +119,10 @@ class LocalizationSettings(BaseModel):
                 "maxOutputTokens": obj.get("maxOutputTokens"),
                 "loopDetection": obj.get("loopDetection"),
                 "randomSeed": obj.get("randomSeed"),
+                "topP": obj.get("topP"),
+                "topK": ContentProjectSettingsResponseTopK.from_dict(obj["topK"])
+                if obj.get("topK") is not None
+                else None,
             }
         )
         return _obj

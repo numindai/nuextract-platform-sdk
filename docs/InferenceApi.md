@@ -17,6 +17,7 @@ Method | HTTP request | Description
 
  Extract content from the provided document in markdown format as an async job.
  Inference parameters are resolved from the project settings first, then platform defaults when absent:
+ - `topP`, `topK`: project setting -> platform default
  - `temperature`: project setting -> platform default
  - `maxOutputTokens`: project setting -> platform default
  - `enableThinking`: project setting
@@ -144,6 +145,8 @@ The document must contain image pages.
   },
   "settings": {
     "temperature": 0.2,
+    "topP": 0.95,
+    "topK": 20,
     "maxOutputTokens": "2048",
     "loopDetection": true,
     "randomSeed": "42"
@@ -155,9 +158,10 @@ The document must contain image pages.
 `extraction` is required: a non-empty JSON object, usually the result of a structured extraction on the same document.
 An empty extraction is rejected with `400 Bad Request`.
 
-`settings` is optional. Supported keys are `temperature`, `maxOutputTokens`, `loopDetection` and `randomSeed`.
+`settings` is optional. Supported keys are `temperature`, `topP`, `topK`, `maxOutputTokens`, `loopDetection` and `randomSeed`.
 Omitted settings use the defaults: temperature 0.2, `maxOutputTokens` `"120000"`
 (`"Unlimited"` for no limit), loop detection enabled, and `randomSeed` `"2022"`.
+Top P defaults to 0.95 and Top K to 20. Use `"topK": "disabled"` to disable filtering by token count.
 `randomSeed` must be a string containing a 64-bit integer or `"random"`.
 
 #### Error Responses:
@@ -207,6 +211,8 @@ with numind.openapi_client.ApiClient(configuration) as api_client:
             "maxOutputTokens": "2048",
             "loopDetection": true,
             "randomSeed": "42",
+            "topP": 0.95,
+            "topK": 20,
         },
     }  # LocalizationParameters |
     x_organization_id = "x_organization_id_example"  # str | Optional organization to use for this request.   No header means that the user personal account will be used.   This token is *only* used by the _frontend_ application and *will be ignored if used with the API*. When using the api, the organization used will be the one of the api key. (optional)
@@ -278,7 +284,7 @@ Name | Type | Description  | Notes
 Start localization inference from a completed structured extraction job, with or without a project.
 The extraction is taken from the source job's result; the request has no body.
 The extraction must have no partial error, and its document must contain image pages.
-Uses the source job's temperature, maxOutputTokens, loopDetection and randomSeed settings.
+Uses the source job's temperature, topP, topK, maxOutputTokens, loopDetection and randomSeed settings.
 
 #### Error Responses:
 `400 Bad Request` - If the source job is not a structured extraction job, did not complete (failed, timed out or canceled),
@@ -383,7 +389,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **post_api_structured_extraction_structuredprojectid_jobs_document_documentid**
-> JobIdResponse post_api_structured_extraction_structuredprojectid_jobs_document_documentid(structured_project_id, document_id, x_organization_id=x_organization_id, temperature=temperature, max_output_tokens=max_output_tokens, max_example_token_number=max_example_token_number, max_example_number=max_example_number, min_example_similarity=min_example_similarity, enable_thinking=enable_thinking, thinking_token_budget=thinking_token_budget, loop_detection=loop_detection, random_seed=random_seed, image_width=image_width, timeout=timeout, low_priority=low_priority)
+> JobIdResponse post_api_structured_extraction_structuredprojectid_jobs_document_documentid(structured_project_id, document_id, x_organization_id=x_organization_id, temperature=temperature, top_p=top_p, top_k=top_k, max_output_tokens=max_output_tokens, max_example_token_number=max_example_token_number, max_example_number=max_example_number, min_example_similarity=min_example_similarity, enable_thinking=enable_thinking, thinking_token_budget=thinking_token_budget, loop_detection=loop_detection, random_seed=random_seed, image_width=image_width, timeout=timeout, low_priority=low_priority)
 
 
  Performs structured information extraction inference on the provided document as an async job.
@@ -409,7 +415,7 @@ Name | Type | Description  | Notes
    
 #### Settings:
 Request settings override the project settings. Omitted settings use the project's values.
-New and reset projects use temperature 0.2.
+New and reset projects use temperature 0.2, Top P 0.95 and Top K 20.
 
 
 ### Example
@@ -441,6 +447,8 @@ with numind.openapi_client.ApiClient(configuration) as api_client:
     document_id = "document_id_example"  # str | Unique document identifier.
     x_organization_id = "x_organization_id_example"  # str | Optional organization to use for this request.   No header means that the user personal account will be used.   This token is *only* used by the _frontend_ application and *will be ignored if used with the API*. When using the api, the organization used will be the one of the api key. (optional)
     temperature = 3.4  # float | Model temperature. Controls output diversity. Ranges between 0 and 2. (optional)
+    top_p = 3.4  # float | Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive. (optional)
+    top_k = "top_k_example"  # str | Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit. (optional)
     max_output_tokens = "max_output_tokens_example"  # str | Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled. (optional)
     max_example_token_number = 56  # int | Maximum number of tokens allocated to smart examples. Must be between 0 and 130000, within the model's context window. (optional)
     max_example_number = "max_example_number_example"  # str | Maximum number of examples to use. Given as a string: 0 for no examples, a positive integer string for a limit, or Unlimited for no count limit. (optional)
@@ -461,6 +469,8 @@ with numind.openapi_client.ApiClient(configuration) as api_client:
             document_id,
             x_organization_id=x_organization_id,
             temperature=temperature,
+            top_p=top_p,
+            top_k=top_k,
             max_output_tokens=max_output_tokens,
             max_example_token_number=max_example_token_number,
             max_example_number=max_example_number,
@@ -495,6 +505,8 @@ Name | Type | Description  | Notes
  **document_id** | **str**| Unique document identifier. | 
  **x_organization_id** | **str**| Optional organization to use for this request.   No header means that the user personal account will be used.   This token is *only* used by the _frontend_ application and *will be ignored if used with the API*. When using the api, the organization used will be the one of the api key. | [optional] 
  **temperature** | **float**| Model temperature. Controls output diversity. Ranges between 0 and 2. | [optional] 
+ **top_p** | **float**| Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive. | [optional] 
+ **top_k** | **str**| Maximum number of candidate tokens, from 10 to 500 inclusive. Use &#39;disabled&#39; to remove the limit. | [optional] 
  **max_output_tokens** | **str**| Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled. | [optional] 
  **max_example_token_number** | **int**| Maximum number of tokens allocated to smart examples. Must be between 0 and 130000, within the model&#39;s context window. | [optional] 
  **max_example_number** | **str**| Maximum number of examples to use. Given as a string: 0 for no examples, a positive integer string for a limit, or Unlimited for no count limit. | [optional] 
@@ -525,7 +537,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
-**400** | Invalid value for: query parameter temperature, Invalid value for: query parameter maxExampleTokenNumber, Invalid value for: query parameter minExampleSimilarity, Invalid value for: query parameter enableThinking, Invalid value for: query parameter loopDetection, Invalid value for: query parameter lowPriority |  -  |
+**400** | Invalid value for: query parameter temperature, Invalid value for: query parameter topP, Invalid value for: query parameter maxExampleTokenNumber, Invalid value for: query parameter minExampleSimilarity, Invalid value for: query parameter enableThinking, Invalid value for: query parameter loopDetection, Invalid value for: query parameter lowPriority |  -  |
 **0** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

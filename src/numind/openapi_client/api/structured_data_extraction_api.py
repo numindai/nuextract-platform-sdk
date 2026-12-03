@@ -382,7 +382,7 @@ class StructuredDataExtractionApi:
         """
         post_api_structured_extraction_jobs
 
-          Submit a projectless structured extraction job.   This endpoint uses `multipart/form-data`. The multipart body must contain:   - `request`: a string field containing JSON. `Content-Type: application/json` is recommended, but plain string parts from Swagger UI are accepted.  - `document`: the target file to extract from  - `exampleFiles`: zero or more example files, in the same order as `request.examples`   The `request` JSON contains the schema, optional instructions, optional settings, and optional example outputs.  Example files themselves are not embedded in JSON; they are attached as `exampleFiles` multipart parts.  `settings.imageWidth` accepts `\"automatic\"`, `\"original\"`, or a positive integer width.  It applies only to original standalone images, including uploaded examples; converted document pages use DPI.  `settings.rasterizationDPI` accepts `\"automatic\"` or an integer from 1 to 600, such as `200`. Numeric strings such as `\"200\"` are also accepted.  #### Request JSON: ```json {   \"schema\": {     \"invoiceNumber\": \"string\",     \"invoiceDate\": \"date\",     \"vendor\": \"string\",     \"total\": \"number\"   },   \"instructions\": \"Extract the invoice fields exactly as written in the document.\",   \"settings\": {     \"temperature\": 0.2,     \"rasterizationDPI\": 200,     \"maxOutputTokens\": \"2048\",     \"maxExampleTokenNumber\": 12000,     \"maxExampleNumber\": \"3\",     \"minExampleSimilarity\": 0,     \"enableThinking\": false,     \"thinkingTokenBudget\": \"8000\",     \"loopDetection\": true,     \"randomSeed\": \"99\"   },   \"examples\": [     {       \"result\": {         \"invoiceNumber\": \"INV-001\",         \"invoiceDate\": \"2026-08-31\",         \"vendor\": \"ACME Corp\",         \"total\": 123.45       }     }   ] } ```   In this example, attach one `exampleFiles` part for the single item in `examples`.  If `examples` has two items, attach two `exampleFiles` parts, ordered the same way.  If `examples` is omitted or empty, do not attach `exampleFiles`.  #### cURL Example: ```bash curl -X POST \"$BASE_URL/structured-extraction/jobs\" \\   -H \"Authorization: Bearer $TOKEN\" \\   -F 'request=@request.json;type=application/json' \\   -F 'document=@invoice.pdf' \\   -F 'exampleFiles=@example-invoice.pdf' ```  #### Fields: `schema` is required and uses the same NuExtract schema format as structured projects.  `instructions` is optional. Omit it or use an empty string when no extra guidance is needed.  `settings` is optional. Supported keys are `temperature`, `rasterizationDPI`, `maxOutputTokens`, `maxExampleTokenNumber`, `maxExampleNumber`, `minExampleSimilarity`, `enableThinking`, `thinkingTokenBudget`, `loopDetection` and `randomSeed`. `randomSeed` must be a string containing a 64-bit integer or `random`. Omitted settings use the server defaults for structured extraction. `maxExampleNumber` defaults to `\"5\"`; use `\"0\"` for no examples, a positive integer string for a limit, or `\"Unlimited\"` for no count limit.  `examples` is optional. Each example must contain a `result` object that conforms to `schema`.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.  #### Error Responses: `400 Bad Request` - If the `request` field is not valid JSON, the schema is invalid, an example result does not conform to the schema, or the number of `examples` does not match the number of `exampleFiles` parts.
+          Submit a projectless structured extraction job.   This endpoint uses `multipart/form-data`. The multipart body must contain:   - `request`: a string field containing JSON. `Content-Type: application/json` is recommended, but plain string parts from Swagger UI are accepted.  - `document`: the target file to extract from  - `exampleFiles`: zero or more example files, in the same order as `request.examples`   The `request` JSON contains the schema, optional instructions, optional settings, and optional example outputs.  Example files themselves are not embedded in JSON; they are attached as `exampleFiles` multipart parts.  In the job result, each selected example's `exampleIndex` is its zero-based index in the submitted `examples` list. `exampleId` remains absent for projectless examples.  `settings.imageWidth` accepts `\"automatic\"`, `\"original\"`, or a positive integer width.  It applies only to original standalone images, including uploaded examples; converted document pages use DPI.  `settings.rasterizationDPI` accepts `\"automatic\"` or an integer from 1 to 600, such as `200`. Numeric strings such as `\"200\"` are also accepted.  #### Request JSON: ```json {   \"schema\": {     \"invoiceNumber\": \"string\",     \"invoiceDate\": \"date\",     \"vendor\": \"string\",     \"total\": \"number\"   },   \"instructions\": \"Extract the invoice fields exactly as written in the document.\",   \"settings\": {     \"temperature\": 0.2,     \"rasterizationDPI\": 200,     \"maxOutputTokens\": \"2048\",     \"maxExampleTokenNumber\": 12000,     \"maxExampleNumber\": \"3\",     \"minExampleSimilarity\": 0,     \"enableThinking\": false,     \"thinkingTokenBudget\": \"8000\",     \"loopDetection\": true,     \"randomSeed\": \"99\"   },   \"examples\": [     {       \"result\": {         \"invoiceNumber\": \"INV-001\",         \"invoiceDate\": \"2026-08-31\",         \"vendor\": \"ACME Corp\",         \"total\": 123.45       }     }   ] } ```   In this example, attach one `exampleFiles` part for the single item in `examples`.  If `examples` has two items, attach two `exampleFiles` parts, ordered the same way.  If `examples` is omitted or empty, do not attach `exampleFiles`.  #### cURL Example: ```bash curl -X POST \"$BASE_URL/structured-extraction/jobs\" \\   -H \"Authorization: Bearer $TOKEN\" \\   -F 'request=@request.json;type=application/json' \\   -F 'document=@invoice.pdf' \\   -F 'exampleFiles=@example-invoice.pdf' ```  #### Fields: `schema` is required and uses the same NuExtract schema format as structured projects.  `instructions` is optional. Omit it or use an empty string when no extra guidance is needed.  `settings` is optional. Supported keys are `temperature`, `topP`, `topK`, `rasterizationDPI`, `maxOutputTokens`, `maxExampleTokenNumber`, `maxExampleNumber`, `minExampleSimilarity`, `enableThinking`, `thinkingTokenBudget`, `loopDetection` and `randomSeed`. `randomSeed` must be a string containing a 64-bit integer or `random`. Omitted settings use the server defaults for structured extraction. `maxExampleNumber` defaults to `\"5\"`; use `\"0\"` for no examples, a positive integer string for a limit, or `\"Unlimited\"` for no count limit.  `examples` is optional. Each example must contain a `result` object that conforms to `schema`.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.  #### Error Responses: `400 Bad Request` - If the `request` field is not valid JSON, the schema is invalid, an example result does not conform to the schema, or the number of `examples` does not match the number of `exampleFiles` parts.
 
         :param request: String field containing the JSON request manifest. Contains `schema`, optional `instructions`, optional `settings`, and optional `examples`. (required)
         :type request: str
@@ -498,7 +498,7 @@ class StructuredDataExtractionApi:
         """
         post_api_structured_extraction_jobs
 
-          Submit a projectless structured extraction job.   This endpoint uses `multipart/form-data`. The multipart body must contain:   - `request`: a string field containing JSON. `Content-Type: application/json` is recommended, but plain string parts from Swagger UI are accepted.  - `document`: the target file to extract from  - `exampleFiles`: zero or more example files, in the same order as `request.examples`   The `request` JSON contains the schema, optional instructions, optional settings, and optional example outputs.  Example files themselves are not embedded in JSON; they are attached as `exampleFiles` multipart parts.  `settings.imageWidth` accepts `\"automatic\"`, `\"original\"`, or a positive integer width.  It applies only to original standalone images, including uploaded examples; converted document pages use DPI.  `settings.rasterizationDPI` accepts `\"automatic\"` or an integer from 1 to 600, such as `200`. Numeric strings such as `\"200\"` are also accepted.  #### Request JSON: ```json {   \"schema\": {     \"invoiceNumber\": \"string\",     \"invoiceDate\": \"date\",     \"vendor\": \"string\",     \"total\": \"number\"   },   \"instructions\": \"Extract the invoice fields exactly as written in the document.\",   \"settings\": {     \"temperature\": 0.2,     \"rasterizationDPI\": 200,     \"maxOutputTokens\": \"2048\",     \"maxExampleTokenNumber\": 12000,     \"maxExampleNumber\": \"3\",     \"minExampleSimilarity\": 0,     \"enableThinking\": false,     \"thinkingTokenBudget\": \"8000\",     \"loopDetection\": true,     \"randomSeed\": \"99\"   },   \"examples\": [     {       \"result\": {         \"invoiceNumber\": \"INV-001\",         \"invoiceDate\": \"2026-08-31\",         \"vendor\": \"ACME Corp\",         \"total\": 123.45       }     }   ] } ```   In this example, attach one `exampleFiles` part for the single item in `examples`.  If `examples` has two items, attach two `exampleFiles` parts, ordered the same way.  If `examples` is omitted or empty, do not attach `exampleFiles`.  #### cURL Example: ```bash curl -X POST \"$BASE_URL/structured-extraction/jobs\" \\   -H \"Authorization: Bearer $TOKEN\" \\   -F 'request=@request.json;type=application/json' \\   -F 'document=@invoice.pdf' \\   -F 'exampleFiles=@example-invoice.pdf' ```  #### Fields: `schema` is required and uses the same NuExtract schema format as structured projects.  `instructions` is optional. Omit it or use an empty string when no extra guidance is needed.  `settings` is optional. Supported keys are `temperature`, `rasterizationDPI`, `maxOutputTokens`, `maxExampleTokenNumber`, `maxExampleNumber`, `minExampleSimilarity`, `enableThinking`, `thinkingTokenBudget`, `loopDetection` and `randomSeed`. `randomSeed` must be a string containing a 64-bit integer or `random`. Omitted settings use the server defaults for structured extraction. `maxExampleNumber` defaults to `\"5\"`; use `\"0\"` for no examples, a positive integer string for a limit, or `\"Unlimited\"` for no count limit.  `examples` is optional. Each example must contain a `result` object that conforms to `schema`.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.  #### Error Responses: `400 Bad Request` - If the `request` field is not valid JSON, the schema is invalid, an example result does not conform to the schema, or the number of `examples` does not match the number of `exampleFiles` parts.
+          Submit a projectless structured extraction job.   This endpoint uses `multipart/form-data`. The multipart body must contain:   - `request`: a string field containing JSON. `Content-Type: application/json` is recommended, but plain string parts from Swagger UI are accepted.  - `document`: the target file to extract from  - `exampleFiles`: zero or more example files, in the same order as `request.examples`   The `request` JSON contains the schema, optional instructions, optional settings, and optional example outputs.  Example files themselves are not embedded in JSON; they are attached as `exampleFiles` multipart parts.  In the job result, each selected example's `exampleIndex` is its zero-based index in the submitted `examples` list. `exampleId` remains absent for projectless examples.  `settings.imageWidth` accepts `\"automatic\"`, `\"original\"`, or a positive integer width.  It applies only to original standalone images, including uploaded examples; converted document pages use DPI.  `settings.rasterizationDPI` accepts `\"automatic\"` or an integer from 1 to 600, such as `200`. Numeric strings such as `\"200\"` are also accepted.  #### Request JSON: ```json {   \"schema\": {     \"invoiceNumber\": \"string\",     \"invoiceDate\": \"date\",     \"vendor\": \"string\",     \"total\": \"number\"   },   \"instructions\": \"Extract the invoice fields exactly as written in the document.\",   \"settings\": {     \"temperature\": 0.2,     \"rasterizationDPI\": 200,     \"maxOutputTokens\": \"2048\",     \"maxExampleTokenNumber\": 12000,     \"maxExampleNumber\": \"3\",     \"minExampleSimilarity\": 0,     \"enableThinking\": false,     \"thinkingTokenBudget\": \"8000\",     \"loopDetection\": true,     \"randomSeed\": \"99\"   },   \"examples\": [     {       \"result\": {         \"invoiceNumber\": \"INV-001\",         \"invoiceDate\": \"2026-08-31\",         \"vendor\": \"ACME Corp\",         \"total\": 123.45       }     }   ] } ```   In this example, attach one `exampleFiles` part for the single item in `examples`.  If `examples` has two items, attach two `exampleFiles` parts, ordered the same way.  If `examples` is omitted or empty, do not attach `exampleFiles`.  #### cURL Example: ```bash curl -X POST \"$BASE_URL/structured-extraction/jobs\" \\   -H \"Authorization: Bearer $TOKEN\" \\   -F 'request=@request.json;type=application/json' \\   -F 'document=@invoice.pdf' \\   -F 'exampleFiles=@example-invoice.pdf' ```  #### Fields: `schema` is required and uses the same NuExtract schema format as structured projects.  `instructions` is optional. Omit it or use an empty string when no extra guidance is needed.  `settings` is optional. Supported keys are `temperature`, `topP`, `topK`, `rasterizationDPI`, `maxOutputTokens`, `maxExampleTokenNumber`, `maxExampleNumber`, `minExampleSimilarity`, `enableThinking`, `thinkingTokenBudget`, `loopDetection` and `randomSeed`. `randomSeed` must be a string containing a 64-bit integer or `random`. Omitted settings use the server defaults for structured extraction. `maxExampleNumber` defaults to `\"5\"`; use `\"0\"` for no examples, a positive integer string for a limit, or `\"Unlimited\"` for no count limit.  `examples` is optional. Each example must contain a `result` object that conforms to `schema`.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.  #### Error Responses: `400 Bad Request` - If the `request` field is not valid JSON, the schema is invalid, an example result does not conform to the schema, or the number of `examples` does not match the number of `exampleFiles` parts.
 
         :param request: String field containing the JSON request manifest. Contains `schema`, optional `instructions`, optional `settings`, and optional `examples`. (required)
         :type request: str
@@ -614,7 +614,7 @@ class StructuredDataExtractionApi:
         """
         post_api_structured_extraction_jobs
 
-          Submit a projectless structured extraction job.   This endpoint uses `multipart/form-data`. The multipart body must contain:   - `request`: a string field containing JSON. `Content-Type: application/json` is recommended, but plain string parts from Swagger UI are accepted.  - `document`: the target file to extract from  - `exampleFiles`: zero or more example files, in the same order as `request.examples`   The `request` JSON contains the schema, optional instructions, optional settings, and optional example outputs.  Example files themselves are not embedded in JSON; they are attached as `exampleFiles` multipart parts.  `settings.imageWidth` accepts `\"automatic\"`, `\"original\"`, or a positive integer width.  It applies only to original standalone images, including uploaded examples; converted document pages use DPI.  `settings.rasterizationDPI` accepts `\"automatic\"` or an integer from 1 to 600, such as `200`. Numeric strings such as `\"200\"` are also accepted.  #### Request JSON: ```json {   \"schema\": {     \"invoiceNumber\": \"string\",     \"invoiceDate\": \"date\",     \"vendor\": \"string\",     \"total\": \"number\"   },   \"instructions\": \"Extract the invoice fields exactly as written in the document.\",   \"settings\": {     \"temperature\": 0.2,     \"rasterizationDPI\": 200,     \"maxOutputTokens\": \"2048\",     \"maxExampleTokenNumber\": 12000,     \"maxExampleNumber\": \"3\",     \"minExampleSimilarity\": 0,     \"enableThinking\": false,     \"thinkingTokenBudget\": \"8000\",     \"loopDetection\": true,     \"randomSeed\": \"99\"   },   \"examples\": [     {       \"result\": {         \"invoiceNumber\": \"INV-001\",         \"invoiceDate\": \"2026-08-31\",         \"vendor\": \"ACME Corp\",         \"total\": 123.45       }     }   ] } ```   In this example, attach one `exampleFiles` part for the single item in `examples`.  If `examples` has two items, attach two `exampleFiles` parts, ordered the same way.  If `examples` is omitted or empty, do not attach `exampleFiles`.  #### cURL Example: ```bash curl -X POST \"$BASE_URL/structured-extraction/jobs\" \\   -H \"Authorization: Bearer $TOKEN\" \\   -F 'request=@request.json;type=application/json' \\   -F 'document=@invoice.pdf' \\   -F 'exampleFiles=@example-invoice.pdf' ```  #### Fields: `schema` is required and uses the same NuExtract schema format as structured projects.  `instructions` is optional. Omit it or use an empty string when no extra guidance is needed.  `settings` is optional. Supported keys are `temperature`, `rasterizationDPI`, `maxOutputTokens`, `maxExampleTokenNumber`, `maxExampleNumber`, `minExampleSimilarity`, `enableThinking`, `thinkingTokenBudget`, `loopDetection` and `randomSeed`. `randomSeed` must be a string containing a 64-bit integer or `random`. Omitted settings use the server defaults for structured extraction. `maxExampleNumber` defaults to `\"5\"`; use `\"0\"` for no examples, a positive integer string for a limit, or `\"Unlimited\"` for no count limit.  `examples` is optional. Each example must contain a `result` object that conforms to `schema`.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.  #### Error Responses: `400 Bad Request` - If the `request` field is not valid JSON, the schema is invalid, an example result does not conform to the schema, or the number of `examples` does not match the number of `exampleFiles` parts.
+          Submit a projectless structured extraction job.   This endpoint uses `multipart/form-data`. The multipart body must contain:   - `request`: a string field containing JSON. `Content-Type: application/json` is recommended, but plain string parts from Swagger UI are accepted.  - `document`: the target file to extract from  - `exampleFiles`: zero or more example files, in the same order as `request.examples`   The `request` JSON contains the schema, optional instructions, optional settings, and optional example outputs.  Example files themselves are not embedded in JSON; they are attached as `exampleFiles` multipart parts.  In the job result, each selected example's `exampleIndex` is its zero-based index in the submitted `examples` list. `exampleId` remains absent for projectless examples.  `settings.imageWidth` accepts `\"automatic\"`, `\"original\"`, or a positive integer width.  It applies only to original standalone images, including uploaded examples; converted document pages use DPI.  `settings.rasterizationDPI` accepts `\"automatic\"` or an integer from 1 to 600, such as `200`. Numeric strings such as `\"200\"` are also accepted.  #### Request JSON: ```json {   \"schema\": {     \"invoiceNumber\": \"string\",     \"invoiceDate\": \"date\",     \"vendor\": \"string\",     \"total\": \"number\"   },   \"instructions\": \"Extract the invoice fields exactly as written in the document.\",   \"settings\": {     \"temperature\": 0.2,     \"rasterizationDPI\": 200,     \"maxOutputTokens\": \"2048\",     \"maxExampleTokenNumber\": 12000,     \"maxExampleNumber\": \"3\",     \"minExampleSimilarity\": 0,     \"enableThinking\": false,     \"thinkingTokenBudget\": \"8000\",     \"loopDetection\": true,     \"randomSeed\": \"99\"   },   \"examples\": [     {       \"result\": {         \"invoiceNumber\": \"INV-001\",         \"invoiceDate\": \"2026-08-31\",         \"vendor\": \"ACME Corp\",         \"total\": 123.45       }     }   ] } ```   In this example, attach one `exampleFiles` part for the single item in `examples`.  If `examples` has two items, attach two `exampleFiles` parts, ordered the same way.  If `examples` is omitted or empty, do not attach `exampleFiles`.  #### cURL Example: ```bash curl -X POST \"$BASE_URL/structured-extraction/jobs\" \\   -H \"Authorization: Bearer $TOKEN\" \\   -F 'request=@request.json;type=application/json' \\   -F 'document=@invoice.pdf' \\   -F 'exampleFiles=@example-invoice.pdf' ```  #### Fields: `schema` is required and uses the same NuExtract schema format as structured projects.  `instructions` is optional. Omit it or use an empty string when no extra guidance is needed.  `settings` is optional. Supported keys are `temperature`, `topP`, `topK`, `rasterizationDPI`, `maxOutputTokens`, `maxExampleTokenNumber`, `maxExampleNumber`, `minExampleSimilarity`, `enableThinking`, `thinkingTokenBudget`, `loopDetection` and `randomSeed`. `randomSeed` must be a string containing a 64-bit integer or `random`. Omitted settings use the server defaults for structured extraction. `maxExampleNumber` defaults to `\"5\"`; use `\"0\"` for no examples, a positive integer string for a limit, or `\"Unlimited\"` for no count limit.  `examples` is optional. Each example must contain a `result` object that conforms to `schema`.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.  #### Error Responses: `400 Bad Request` - If the `request` field is not valid JSON, the schema is invalid, an example result does not conform to the schema, or the number of `examples` does not match the number of `exampleFiles` parts.
 
         :param request: String field containing the JSON request manifest. Contains `schema`, optional `instructions`, optional `settings`, and optional `examples`. (required)
         :type request: str
@@ -790,6 +790,23 @@ class StructuredDataExtractionApi:
                 description="Model temperature. Controls output diversity. Ranges between 0 and 2."
             ),
         ] = None,
+        top_p: Annotated[
+            Optional[
+                Union[
+                    Annotated[float, Field(le=1.0, strict=True, ge=0.5)],
+                    Annotated[int, Field(le=1, strict=True, ge=1)],
+                ]
+            ],
+            Field(
+                description="Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive."
+            ),
+        ] = None,
+        top_k: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit."
+            ),
+        ] = None,
         max_output_tokens: Annotated[
             Optional[StrictStr],
             Field(
@@ -871,7 +888,7 @@ class StructuredDataExtractionApi:
         """
         post_api_structured_extraction_structuredprojectid_jobs
 
-          Extract structured information from the provided text or file as an async job. Some files are converted to images -  the **dpi** query parameter accepts `automatic` or an integer from 1 to 600 for this request. When **temperature**, **dpi**,  **maxOutputTokens** and **maxExampleTokenNumber** parameters are not specified,  they are set to their project-setting values. The project DPI setting can be `\"automatic\"` or a fixed DPI number.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field is guaranteed to conform to the template via post-processing  of the raw model output. In the event that the raw model output did not conform to the template,  it is included in the ***rawResponse*** field, together with the corresponding error message,  and an HTTP code 206 is returned.  If the model does not finish normally, the job result is returned with HTTP code 206,  even when post-processing recovers usable structured information. Reaching the output token limit is reported as truncation.  #### Error Responses: `404 Not Found` - If a **Project** with the specified `projectId` does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or if the user's billing quota is exceeded.     #### Settings: Request settings override the project settings. Omitted settings use the project's values. New and reset projects use temperature 0.2.
+          Extract structured information from the provided text or file as an async job. Some files are converted to images -  the **dpi** query parameter accepts `automatic` or an integer from 1 to 600 for this request. When **temperature**, **dpi**,  **maxOutputTokens** and **maxExampleTokenNumber** parameters are not specified,  they are set to their project-setting values. The project DPI setting can be `\"automatic\"` or a fixed DPI number.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field is guaranteed to conform to the template via post-processing  of the raw model output. In the event that the raw model output did not conform to the template,  it is included in the ***rawResponse*** field, together with the corresponding error message,  and an HTTP code 206 is returned.  If the model does not finish normally, the job result is returned with HTTP code 206,  even when post-processing recovers usable structured information. Reaching the output token limit is reported as truncation.  #### Error Responses: `404 Not Found` - If a **Project** with the specified `projectId` does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or if the user's billing quota is exceeded.     #### Settings: Request settings override the project settings. Omitted settings use the project's values. New and reset projects use temperature 0.2, Top P 0.95 and Top K 20.
 
         :param structured_project_id: Unique structured extraction project identifier. (required)
         :type structured_project_id: str
@@ -883,6 +900,10 @@ class StructuredDataExtractionApi:
         :type dpi: str
         :param temperature: Model temperature. Controls output diversity. Ranges between 0 and 2.
         :type temperature: float
+        :param top_p: Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive.
+        :type top_p: float
+        :param top_k: Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit.
+        :type top_k: str
         :param max_output_tokens: Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled.
         :type max_output_tokens: str
         :param max_example_token_number: Maximum number of tokens allocated to smart examples. Must be between 0 and 130000, within the model's context window.
@@ -933,6 +954,8 @@ class StructuredDataExtractionApi:
                 x_organization_id=x_organization_id,
                 dpi=dpi,
                 temperature=temperature,
+                top_p=top_p,
+                top_k=top_k,
                 max_output_tokens=max_output_tokens,
                 max_example_token_number=max_example_token_number,
                 max_example_number=max_example_number,
@@ -994,6 +1017,23 @@ class StructuredDataExtractionApi:
             ],
             Field(
                 description="Model temperature. Controls output diversity. Ranges between 0 and 2."
+            ),
+        ] = None,
+        top_p: Annotated[
+            Optional[
+                Union[
+                    Annotated[float, Field(le=1.0, strict=True, ge=0.5)],
+                    Annotated[int, Field(le=1, strict=True, ge=1)],
+                ]
+            ],
+            Field(
+                description="Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive."
+            ),
+        ] = None,
+        top_k: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit."
             ),
         ] = None,
         max_output_tokens: Annotated[
@@ -1077,7 +1117,7 @@ class StructuredDataExtractionApi:
         """
         post_api_structured_extraction_structuredprojectid_jobs
 
-          Extract structured information from the provided text or file as an async job. Some files are converted to images -  the **dpi** query parameter accepts `automatic` or an integer from 1 to 600 for this request. When **temperature**, **dpi**,  **maxOutputTokens** and **maxExampleTokenNumber** parameters are not specified,  they are set to their project-setting values. The project DPI setting can be `\"automatic\"` or a fixed DPI number.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field is guaranteed to conform to the template via post-processing  of the raw model output. In the event that the raw model output did not conform to the template,  it is included in the ***rawResponse*** field, together with the corresponding error message,  and an HTTP code 206 is returned.  If the model does not finish normally, the job result is returned with HTTP code 206,  even when post-processing recovers usable structured information. Reaching the output token limit is reported as truncation.  #### Error Responses: `404 Not Found` - If a **Project** with the specified `projectId` does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or if the user's billing quota is exceeded.     #### Settings: Request settings override the project settings. Omitted settings use the project's values. New and reset projects use temperature 0.2.
+          Extract structured information from the provided text or file as an async job. Some files are converted to images -  the **dpi** query parameter accepts `automatic` or an integer from 1 to 600 for this request. When **temperature**, **dpi**,  **maxOutputTokens** and **maxExampleTokenNumber** parameters are not specified,  they are set to their project-setting values. The project DPI setting can be `\"automatic\"` or a fixed DPI number.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field is guaranteed to conform to the template via post-processing  of the raw model output. In the event that the raw model output did not conform to the template,  it is included in the ***rawResponse*** field, together with the corresponding error message,  and an HTTP code 206 is returned.  If the model does not finish normally, the job result is returned with HTTP code 206,  even when post-processing recovers usable structured information. Reaching the output token limit is reported as truncation.  #### Error Responses: `404 Not Found` - If a **Project** with the specified `projectId` does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or if the user's billing quota is exceeded.     #### Settings: Request settings override the project settings. Omitted settings use the project's values. New and reset projects use temperature 0.2, Top P 0.95 and Top K 20.
 
         :param structured_project_id: Unique structured extraction project identifier. (required)
         :type structured_project_id: str
@@ -1089,6 +1129,10 @@ class StructuredDataExtractionApi:
         :type dpi: str
         :param temperature: Model temperature. Controls output diversity. Ranges between 0 and 2.
         :type temperature: float
+        :param top_p: Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive.
+        :type top_p: float
+        :param top_k: Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit.
+        :type top_k: str
         :param max_output_tokens: Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled.
         :type max_output_tokens: str
         :param max_example_token_number: Maximum number of tokens allocated to smart examples. Must be between 0 and 130000, within the model's context window.
@@ -1139,6 +1183,8 @@ class StructuredDataExtractionApi:
                 x_organization_id=x_organization_id,
                 dpi=dpi,
                 temperature=temperature,
+                top_p=top_p,
+                top_k=top_k,
                 max_output_tokens=max_output_tokens,
                 max_example_token_number=max_example_token_number,
                 max_example_number=max_example_number,
@@ -1200,6 +1246,23 @@ class StructuredDataExtractionApi:
             ],
             Field(
                 description="Model temperature. Controls output diversity. Ranges between 0 and 2."
+            ),
+        ] = None,
+        top_p: Annotated[
+            Optional[
+                Union[
+                    Annotated[float, Field(le=1.0, strict=True, ge=0.5)],
+                    Annotated[int, Field(le=1, strict=True, ge=1)],
+                ]
+            ],
+            Field(
+                description="Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive."
+            ),
+        ] = None,
+        top_k: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit."
             ),
         ] = None,
         max_output_tokens: Annotated[
@@ -1283,7 +1346,7 @@ class StructuredDataExtractionApi:
         """
         post_api_structured_extraction_structuredprojectid_jobs
 
-          Extract structured information from the provided text or file as an async job. Some files are converted to images -  the **dpi** query parameter accepts `automatic` or an integer from 1 to 600 for this request. When **temperature**, **dpi**,  **maxOutputTokens** and **maxExampleTokenNumber** parameters are not specified,  they are set to their project-setting values. The project DPI setting can be `\"automatic\"` or a fixed DPI number.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field is guaranteed to conform to the template via post-processing  of the raw model output. In the event that the raw model output did not conform to the template,  it is included in the ***rawResponse*** field, together with the corresponding error message,  and an HTTP code 206 is returned.  If the model does not finish normally, the job result is returned with HTTP code 206,  even when post-processing recovers usable structured information. Reaching the output token limit is reported as truncation.  #### Error Responses: `404 Not Found` - If a **Project** with the specified `projectId` does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or if the user's billing quota is exceeded.     #### Settings: Request settings override the project settings. Omitted settings use the project's values. New and reset projects use temperature 0.2.
+          Extract structured information from the provided text or file as an async job. Some files are converted to images -  the **dpi** query parameter accepts `automatic` or an integer from 1 to 600 for this request. When **temperature**, **dpi**,  **maxOutputTokens** and **maxExampleTokenNumber** parameters are not specified,  they are set to their project-setting values. The project DPI setting can be `\"automatic\"` or a fixed DPI number.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field is guaranteed to conform to the template via post-processing  of the raw model output. In the event that the raw model output did not conform to the template,  it is included in the ***rawResponse*** field, together with the corresponding error message,  and an HTTP code 206 is returned.  If the model does not finish normally, the job result is returned with HTTP code 206,  even when post-processing recovers usable structured information. Reaching the output token limit is reported as truncation.  #### Error Responses: `404 Not Found` - If a **Project** with the specified `projectId` does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or if the user's billing quota is exceeded.     #### Settings: Request settings override the project settings. Omitted settings use the project's values. New and reset projects use temperature 0.2, Top P 0.95 and Top K 20.
 
         :param structured_project_id: Unique structured extraction project identifier. (required)
         :type structured_project_id: str
@@ -1295,6 +1358,10 @@ class StructuredDataExtractionApi:
         :type dpi: str
         :param temperature: Model temperature. Controls output diversity. Ranges between 0 and 2.
         :type temperature: float
+        :param top_p: Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive.
+        :type top_p: float
+        :param top_k: Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit.
+        :type top_k: str
         :param max_output_tokens: Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled.
         :type max_output_tokens: str
         :param max_example_token_number: Maximum number of tokens allocated to smart examples. Must be between 0 and 130000, within the model's context window.
@@ -1345,6 +1412,8 @@ class StructuredDataExtractionApi:
                 x_organization_id=x_organization_id,
                 dpi=dpi,
                 temperature=temperature,
+                top_p=top_p,
+                top_k=top_k,
                 max_output_tokens=max_output_tokens,
                 max_example_token_number=max_example_token_number,
                 max_example_number=max_example_number,
@@ -1380,6 +1449,8 @@ class StructuredDataExtractionApi:
         x_organization_id,
         dpi,
         temperature,
+        top_p,
+        top_k,
         max_output_tokens,
         max_example_token_number,
         max_example_number,
@@ -1419,6 +1490,12 @@ class StructuredDataExtractionApi:
 
         if temperature is not None:
             _query_params.append(("temperature", temperature))
+
+        if top_p is not None:
+            _query_params.append(("topP", top_p))
+
+        if top_k is not None:
+            _query_params.append(("topK", top_k))
 
         if max_output_tokens is not None:
             _query_params.append(("maxOutputTokens", max_output_tokens))
@@ -1532,6 +1609,23 @@ class StructuredDataExtractionApi:
                 description="Model temperature. Controls output diversity. Ranges between 0 and 2."
             ),
         ] = None,
+        top_p: Annotated[
+            Optional[
+                Union[
+                    Annotated[float, Field(le=1.0, strict=True, ge=0.5)],
+                    Annotated[int, Field(le=1, strict=True, ge=1)],
+                ]
+            ],
+            Field(
+                description="Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive."
+            ),
+        ] = None,
+        top_k: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit."
+            ),
+        ] = None,
         max_output_tokens: Annotated[
             Optional[StrictStr],
             Field(
@@ -1613,7 +1707,7 @@ class StructuredDataExtractionApi:
         """
         post_api_structured_extraction_structuredprojectid_jobs_text
 
-          Performs structured information extraction inference on the provided text as an async job.  The text content must be compatible with the template of the project.  Inference parameters **temperature**, **maxOutputTokens** and **maxExampleTokenNumber**  can be set in the project settings.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field is guaranteed to conform to the template.  If the model returns an invalid response, the ***result*** contains an empty template.  In this case, the raw response is additionally included in ***rawResponse*** field,  together with the error message.  If the model does not finish normally, the job result is returned with HTTP code 206,  even when post-processing recovers usable structured information. Reaching the output token limit is reported as truncation.  Additionally, the response contains `documentId`, which allows to reuse this text **Document** in the future.  #### Error Responses: `404 Not Found` - If a **Project** with the specified `projectId` does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or if the user's billing quota is exceeded.     #### Settings: Request settings override the project settings. Omitted settings use the project's values. New and reset projects use temperature 0.2.
+          Performs structured information extraction inference on the provided text as an async job.  The text content must be compatible with the template of the project.  Inference parameters **temperature**, **maxOutputTokens** and **maxExampleTokenNumber**  can be set in the project settings.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field is guaranteed to conform to the template.  If the model returns an invalid response, the ***result*** contains an empty template.  In this case, the raw response is additionally included in ***rawResponse*** field,  together with the error message.  If the model does not finish normally, the job result is returned with HTTP code 206,  even when post-processing recovers usable structured information. Reaching the output token limit is reported as truncation.  Additionally, the response contains `documentId`, which allows to reuse this text **Document** in the future.  #### Error Responses: `404 Not Found` - If a **Project** with the specified `projectId` does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or if the user's billing quota is exceeded.     #### Settings: Request settings override the project settings. Omitted settings use the project's values. New and reset projects use temperature 0.2, Top P 0.95 and Top K 20.
 
         :param structured_project_id: Unique structured extraction project identifier. (required)
         :type structured_project_id: str
@@ -1623,6 +1717,10 @@ class StructuredDataExtractionApi:
         :type x_organization_id: str
         :param temperature: Model temperature. Controls output diversity. Ranges between 0 and 2.
         :type temperature: float
+        :param top_p: Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive.
+        :type top_p: float
+        :param top_k: Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit.
+        :type top_k: str
         :param max_output_tokens: Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled.
         :type max_output_tokens: str
         :param max_example_token_number: Maximum number of tokens allocated to smart examples. Must be between 0 and 130000, within the model's context window.
@@ -1671,6 +1769,8 @@ class StructuredDataExtractionApi:
             text_request=text_request,
             x_organization_id=x_organization_id,
             temperature=temperature,
+            top_p=top_p,
+            top_k=top_k,
             max_output_tokens=max_output_tokens,
             max_example_token_number=max_example_token_number,
             max_example_number=max_example_number,
@@ -1725,6 +1825,23 @@ class StructuredDataExtractionApi:
             ],
             Field(
                 description="Model temperature. Controls output diversity. Ranges between 0 and 2."
+            ),
+        ] = None,
+        top_p: Annotated[
+            Optional[
+                Union[
+                    Annotated[float, Field(le=1.0, strict=True, ge=0.5)],
+                    Annotated[int, Field(le=1, strict=True, ge=1)],
+                ]
+            ],
+            Field(
+                description="Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive."
+            ),
+        ] = None,
+        top_k: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit."
             ),
         ] = None,
         max_output_tokens: Annotated[
@@ -1808,7 +1925,7 @@ class StructuredDataExtractionApi:
         """
         post_api_structured_extraction_structuredprojectid_jobs_text
 
-          Performs structured information extraction inference on the provided text as an async job.  The text content must be compatible with the template of the project.  Inference parameters **temperature**, **maxOutputTokens** and **maxExampleTokenNumber**  can be set in the project settings.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field is guaranteed to conform to the template.  If the model returns an invalid response, the ***result*** contains an empty template.  In this case, the raw response is additionally included in ***rawResponse*** field,  together with the error message.  If the model does not finish normally, the job result is returned with HTTP code 206,  even when post-processing recovers usable structured information. Reaching the output token limit is reported as truncation.  Additionally, the response contains `documentId`, which allows to reuse this text **Document** in the future.  #### Error Responses: `404 Not Found` - If a **Project** with the specified `projectId` does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or if the user's billing quota is exceeded.     #### Settings: Request settings override the project settings. Omitted settings use the project's values. New and reset projects use temperature 0.2.
+          Performs structured information extraction inference on the provided text as an async job.  The text content must be compatible with the template of the project.  Inference parameters **temperature**, **maxOutputTokens** and **maxExampleTokenNumber**  can be set in the project settings.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field is guaranteed to conform to the template.  If the model returns an invalid response, the ***result*** contains an empty template.  In this case, the raw response is additionally included in ***rawResponse*** field,  together with the error message.  If the model does not finish normally, the job result is returned with HTTP code 206,  even when post-processing recovers usable structured information. Reaching the output token limit is reported as truncation.  Additionally, the response contains `documentId`, which allows to reuse this text **Document** in the future.  #### Error Responses: `404 Not Found` - If a **Project** with the specified `projectId` does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or if the user's billing quota is exceeded.     #### Settings: Request settings override the project settings. Omitted settings use the project's values. New and reset projects use temperature 0.2, Top P 0.95 and Top K 20.
 
         :param structured_project_id: Unique structured extraction project identifier. (required)
         :type structured_project_id: str
@@ -1818,6 +1935,10 @@ class StructuredDataExtractionApi:
         :type x_organization_id: str
         :param temperature: Model temperature. Controls output diversity. Ranges between 0 and 2.
         :type temperature: float
+        :param top_p: Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive.
+        :type top_p: float
+        :param top_k: Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit.
+        :type top_k: str
         :param max_output_tokens: Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled.
         :type max_output_tokens: str
         :param max_example_token_number: Maximum number of tokens allocated to smart examples. Must be between 0 and 130000, within the model's context window.
@@ -1866,6 +1987,8 @@ class StructuredDataExtractionApi:
             text_request=text_request,
             x_organization_id=x_organization_id,
             temperature=temperature,
+            top_p=top_p,
+            top_k=top_k,
             max_output_tokens=max_output_tokens,
             max_example_token_number=max_example_token_number,
             max_example_number=max_example_number,
@@ -1920,6 +2043,23 @@ class StructuredDataExtractionApi:
             ],
             Field(
                 description="Model temperature. Controls output diversity. Ranges between 0 and 2."
+            ),
+        ] = None,
+        top_p: Annotated[
+            Optional[
+                Union[
+                    Annotated[float, Field(le=1.0, strict=True, ge=0.5)],
+                    Annotated[int, Field(le=1, strict=True, ge=1)],
+                ]
+            ],
+            Field(
+                description="Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive."
+            ),
+        ] = None,
+        top_k: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit."
             ),
         ] = None,
         max_output_tokens: Annotated[
@@ -2003,7 +2143,7 @@ class StructuredDataExtractionApi:
         """
         post_api_structured_extraction_structuredprojectid_jobs_text
 
-          Performs structured information extraction inference on the provided text as an async job.  The text content must be compatible with the template of the project.  Inference parameters **temperature**, **maxOutputTokens** and **maxExampleTokenNumber**  can be set in the project settings.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field is guaranteed to conform to the template.  If the model returns an invalid response, the ***result*** contains an empty template.  In this case, the raw response is additionally included in ***rawResponse*** field,  together with the error message.  If the model does not finish normally, the job result is returned with HTTP code 206,  even when post-processing recovers usable structured information. Reaching the output token limit is reported as truncation.  Additionally, the response contains `documentId`, which allows to reuse this text **Document** in the future.  #### Error Responses: `404 Not Found` - If a **Project** with the specified `projectId` does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or if the user's billing quota is exceeded.     #### Settings: Request settings override the project settings. Omitted settings use the project's values. New and reset projects use temperature 0.2.
+          Performs structured information extraction inference on the provided text as an async job.  The text content must be compatible with the template of the project.  Inference parameters **temperature**, **maxOutputTokens** and **maxExampleTokenNumber**  can be set in the project settings.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field is guaranteed to conform to the template.  If the model returns an invalid response, the ***result*** contains an empty template.  In this case, the raw response is additionally included in ***rawResponse*** field,  together with the error message.  If the model does not finish normally, the job result is returned with HTTP code 206,  even when post-processing recovers usable structured information. Reaching the output token limit is reported as truncation.  Additionally, the response contains `documentId`, which allows to reuse this text **Document** in the future.  #### Error Responses: `404 Not Found` - If a **Project** with the specified `projectId` does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or if the user's billing quota is exceeded.     #### Settings: Request settings override the project settings. Omitted settings use the project's values. New and reset projects use temperature 0.2, Top P 0.95 and Top K 20.
 
         :param structured_project_id: Unique structured extraction project identifier. (required)
         :type structured_project_id: str
@@ -2013,6 +2153,10 @@ class StructuredDataExtractionApi:
         :type x_organization_id: str
         :param temperature: Model temperature. Controls output diversity. Ranges between 0 and 2.
         :type temperature: float
+        :param top_p: Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive.
+        :type top_p: float
+        :param top_k: Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit.
+        :type top_k: str
         :param max_output_tokens: Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled.
         :type max_output_tokens: str
         :param max_example_token_number: Maximum number of tokens allocated to smart examples. Must be between 0 and 130000, within the model's context window.
@@ -2061,6 +2205,8 @@ class StructuredDataExtractionApi:
             text_request=text_request,
             x_organization_id=x_organization_id,
             temperature=temperature,
+            top_p=top_p,
+            top_k=top_k,
             max_output_tokens=max_output_tokens,
             max_example_token_number=max_example_token_number,
             max_example_number=max_example_number,
@@ -2094,6 +2240,8 @@ class StructuredDataExtractionApi:
         text_request,
         x_organization_id,
         temperature,
+        top_p,
+        top_k,
         max_output_tokens,
         max_example_token_number,
         max_example_number,
@@ -2130,6 +2278,12 @@ class StructuredDataExtractionApi:
         # process the query parameters
         if temperature is not None:
             _query_params.append(("temperature", temperature))
+
+        if top_p is not None:
+            _query_params.append(("topP", top_p))
+
+        if top_k is not None:
+            _query_params.append(("topK", top_k))
 
         if max_output_tokens is not None:
             _query_params.append(("maxOutputTokens", max_output_tokens))

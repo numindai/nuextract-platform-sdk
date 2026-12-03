@@ -50,6 +50,7 @@ class TestStructuredExtractionResponse(unittest.TestCase):
                 selected_examples = [
                     numind.models.structured_inference_example.StructuredInferenceExample(
                         example_id = '', 
+                        example_index = 56, 
                         example_name = '', 
                         tokens_count = 56, 
                         similarity = 1.337, )

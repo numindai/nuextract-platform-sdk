@@ -102,7 +102,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **post_api_content_extraction_jobs**
-> JobIdResponse post_api_content_extraction_jobs(file, x_organization_id=x_organization_id, project_id=project_id, temperature=temperature, rasterization_dpi=rasterization_dpi, max_output_tokens=max_output_tokens, enable_thinking=enable_thinking, thinking_token_budget=thinking_token_budget, loop_detection=loop_detection, random_seed=random_seed, image_width=image_width, timeout=timeout, low_priority=low_priority)
+> JobIdResponse post_api_content_extraction_jobs(file, x_organization_id=x_organization_id, project_id=project_id, temperature=temperature, top_p=top_p, top_k=top_k, rasterization_dpi=rasterization_dpi, max_output_tokens=max_output_tokens, enable_thinking=enable_thinking, thinking_token_budget=thinking_token_budget, loop_detection=loop_detection, random_seed=random_seed, image_width=image_width, timeout=timeout, low_priority=low_priority)
 
 
  Extract content from the provided file in markdown format as an async job.
@@ -121,7 +121,7 @@ Name | Type | Description  | Notes
     
 #### Settings:
 Request settings override the project settings when `projectId` is provided; otherwise omitted settings use platform defaults.
-Platform defaults: temperature 0.8, rasterization DPI `automatic`,
+Platform defaults: temperature 0.8, Top P 0.95, Top K 20, rasterization DPI `automatic`,
 output token budget 20000, thinking enabled, thinking token budget 15000,
 loop detection enabled, and random seed `2022`.
 
@@ -155,6 +155,8 @@ with numind.openapi_client.ApiClient(configuration) as api_client:
     x_organization_id = "x_organization_id_example"  # str | Optional organization to use for this request.   No header means that the user personal account will be used.   This token is *only* used by the _frontend_ application and *will be ignored if used with the API*. When using the api, the organization used will be the one of the api key. (optional)
     project_id = "project_id_example"  # str | Optional content project identifier. When provided, project settings are used as fallback for inference parameters; this identifier is also attached to usage and billing events. (optional)
     temperature = 3.4  # float | Model temperature. Controls output diversity. Ranges between 0 and 2. (optional)
+    top_p = 3.4  # float | Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive. (optional)
+    top_k = "top_k_example"  # str | Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit. (optional)
     rasterization_dpi = "rasterization_dpi_example"  # str | Resolution used to convert formatted documents (PDFs, etc.) to images, in dots per inch. Use 'automatic' or an integer between 1 and 600. Numeric strings are also accepted. Ignored for files that are already images or text. (optional)
     max_output_tokens = "max_output_tokens_example"  # str | Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled. (optional)
     enable_thinking = True  # bool | Enable thinking/reasoning. (optional)
@@ -173,6 +175,8 @@ with numind.openapi_client.ApiClient(configuration) as api_client:
             x_organization_id=x_organization_id,
             project_id=project_id,
             temperature=temperature,
+            top_p=top_p,
+            top_k=top_k,
             rasterization_dpi=rasterization_dpi,
             max_output_tokens=max_output_tokens,
             enable_thinking=enable_thinking,
@@ -205,6 +209,8 @@ Name | Type | Description  | Notes
  **x_organization_id** | **str**| Optional organization to use for this request.   No header means that the user personal account will be used.   This token is *only* used by the _frontend_ application and *will be ignored if used with the API*. When using the api, the organization used will be the one of the api key. | [optional] 
  **project_id** | **str**| Optional content project identifier. When provided, project settings are used as fallback for inference parameters; this identifier is also attached to usage and billing events. | [optional] 
  **temperature** | **float**| Model temperature. Controls output diversity. Ranges between 0 and 2. | [optional] 
+ **top_p** | **float**| Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive. | [optional] 
+ **top_k** | **str**| Maximum number of candidate tokens, from 10 to 500 inclusive. Use &#39;disabled&#39; to remove the limit. | [optional] 
  **rasterization_dpi** | **str**| Resolution used to convert formatted documents (PDFs, etc.) to images, in dots per inch. Use &#39;automatic&#39; or an integer between 1 and 600. Numeric strings are also accepted. Ignored for files that are already images or text. | [optional] 
  **max_output_tokens** | **str**| Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled. | [optional] 
  **enable_thinking** | **bool**| Enable thinking/reasoning. | [optional] 
@@ -233,7 +239,7 @@ Name | Type | Description  | Notes
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
 **200** |  |  -  |
-**400** | Invalid value for: query parameter temperature, Invalid value for: query parameter enableThinking, Invalid value for: query parameter loopDetection, Invalid value for: body, Invalid value for: query parameter lowPriority |  -  |
+**400** | Invalid value for: query parameter temperature, Invalid value for: query parameter topP, Invalid value for: query parameter enableThinking, Invalid value for: query parameter loopDetection, Invalid value for: body, Invalid value for: query parameter lowPriority |  -  |
 **0** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)

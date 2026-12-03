@@ -36,6 +36,8 @@ class TestContentSettingsPatch(unittest.TestCase):
         if include_optional:
             return ContentSettingsPatch(
                 temperature = 0.0,
+                top_p = 0.5,
+                top_k = None,
                 rasterization_dpi = None,
                 max_output_tokens = '',
                 enable_thinking = True,

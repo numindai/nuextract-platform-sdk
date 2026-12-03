@@ -46,6 +46,7 @@ __all__ = [
     "ContentProjectSettingsResponse",
     "ContentProjectSettingsResponseImageWidth",
     "ContentProjectSettingsResponseRasterizationDPI",
+    "ContentProjectSettingsResponseTopK",
     "ContentSettingsPatch",
     "ConvertRequest",
     "CreateContentProjectRequest",
@@ -153,6 +154,9 @@ from numind.models.content_project_settings_response_image_width import (
 )
 from numind.models.content_project_settings_response_rasterization_dpi import (
     ContentProjectSettingsResponseRasterizationDPI as ContentProjectSettingsResponseRasterizationDPI,
+)
+from numind.models.content_project_settings_response_top_k import (
+    ContentProjectSettingsResponseTopK as ContentProjectSettingsResponseTopK,
 )
 from numind.models.content_settings_patch import (
     ContentSettingsPatch as ContentSettingsPatch,

@@ -36,6 +36,7 @@ class TestStructuredInferenceExample(unittest.TestCase):
         if include_optional:
             return StructuredInferenceExample(
                 example_id = '',
+                example_index = 56,
                 example_name = '',
                 tokens_count = 56,
                 similarity = 1.337

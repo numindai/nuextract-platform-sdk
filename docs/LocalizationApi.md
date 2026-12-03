@@ -131,6 +131,8 @@ Optional multipart parts control the conversion: `rasterizationDPI` (default `au
   },
   "settings": {
     "temperature": 0.2,
+    "topP": 0.95,
+    "topK": 20,
     "maxOutputTokens": "2048",
     "loopDetection": true,
     "randomSeed": "42"
@@ -142,9 +144,10 @@ Optional multipart parts control the conversion: `rasterizationDPI` (default `au
 `extraction` is required: a non-empty JSON object, usually the result of a structured extraction on the same document.
 An empty extraction is rejected with `400 Bad Request`.
 
-`settings` is optional. Supported keys are `temperature`, `maxOutputTokens`, `loopDetection` and `randomSeed`.
+`settings` is optional. Supported keys are `temperature`, `topP`, `topK`, `maxOutputTokens`, `loopDetection` and `randomSeed`.
 Omitted settings use the defaults: temperature 0.2, `maxOutputTokens` `"120000"`
 (`"Unlimited"` for no limit), loop detection enabled, and `randomSeed` `"2022"`.
+Top P defaults to 0.95 and Top K to 20. Use `"topK": "disabled"` to disable filtering by token count.
 `randomSeed` must be a string containing a 64-bit integer or `"random"`.
 
 #### cURL Example:

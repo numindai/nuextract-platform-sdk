@@ -76,7 +76,7 @@ class InferenceApi:
         """
         post_api_content_extraction_contentprojectid_jobs_document_documentid
 
-          Extract content from the provided document in markdown format as an async job.  Inference parameters are resolved from the project settings first, then platform defaults when absent:  - `temperature`: project setting -> platform default  - `maxOutputTokens`: project setting -> platform default  - `enableThinking`: project setting  - `thinkingTokenBudget`: project setting  - `loopDetection`: project setting  - `randomSeed`: project setting (`random` or a fixed 64-bit integer string)  - `rasterizationDPI`: project setting -> platform default (used only when document conversion is needed upstream)  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field contains the extracted markdown. The ***thinking*** field contains the reasoning trace.  If one of the fields ***result*** or ***thinking*** is empty, the ***rawResponse*** field contains the raw model output.  and an HTTP code 206 is returned.  #### Error Responses: `404 Not Found` - If a **Project** or **Document** with the specified ID does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or access the **Document**,  or if the user's billing quota is exceeded.
+          Extract content from the provided document in markdown format as an async job.  Inference parameters are resolved from the project settings first, then platform defaults when absent:  - `topP`, `topK`: project setting -> platform default  - `temperature`: project setting -> platform default  - `maxOutputTokens`: project setting -> platform default  - `enableThinking`: project setting  - `thinkingTokenBudget`: project setting  - `loopDetection`: project setting  - `randomSeed`: project setting (`random` or a fixed 64-bit integer string)  - `rasterizationDPI`: project setting -> platform default (used only when document conversion is needed upstream)  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field contains the extracted markdown. The ***thinking*** field contains the reasoning trace.  If one of the fields ***result*** or ***thinking*** is empty, the ***rawResponse*** field contains the raw model output.  and an HTTP code 206 is returned.  #### Error Responses: `404 Not Found` - If a **Project** or **Document** with the specified ID does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or access the **Document**,  or if the user's billing quota is exceeded.
 
         :param content_project_id: Unique content extraction project identifier. (required)
         :type content_project_id: str
@@ -178,7 +178,7 @@ class InferenceApi:
         """
         post_api_content_extraction_contentprojectid_jobs_document_documentid
 
-          Extract content from the provided document in markdown format as an async job.  Inference parameters are resolved from the project settings first, then platform defaults when absent:  - `temperature`: project setting -> platform default  - `maxOutputTokens`: project setting -> platform default  - `enableThinking`: project setting  - `thinkingTokenBudget`: project setting  - `loopDetection`: project setting  - `randomSeed`: project setting (`random` or a fixed 64-bit integer string)  - `rasterizationDPI`: project setting -> platform default (used only when document conversion is needed upstream)  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field contains the extracted markdown. The ***thinking*** field contains the reasoning trace.  If one of the fields ***result*** or ***thinking*** is empty, the ***rawResponse*** field contains the raw model output.  and an HTTP code 206 is returned.  #### Error Responses: `404 Not Found` - If a **Project** or **Document** with the specified ID does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or access the **Document**,  or if the user's billing quota is exceeded.
+          Extract content from the provided document in markdown format as an async job.  Inference parameters are resolved from the project settings first, then platform defaults when absent:  - `topP`, `topK`: project setting -> platform default  - `temperature`: project setting -> platform default  - `maxOutputTokens`: project setting -> platform default  - `enableThinking`: project setting  - `thinkingTokenBudget`: project setting  - `loopDetection`: project setting  - `randomSeed`: project setting (`random` or a fixed 64-bit integer string)  - `rasterizationDPI`: project setting -> platform default (used only when document conversion is needed upstream)  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field contains the extracted markdown. The ***thinking*** field contains the reasoning trace.  If one of the fields ***result*** or ***thinking*** is empty, the ***rawResponse*** field contains the raw model output.  and an HTTP code 206 is returned.  #### Error Responses: `404 Not Found` - If a **Project** or **Document** with the specified ID does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or access the **Document**,  or if the user's billing quota is exceeded.
 
         :param content_project_id: Unique content extraction project identifier. (required)
         :type content_project_id: str
@@ -280,7 +280,7 @@ class InferenceApi:
         """
         post_api_content_extraction_contentprojectid_jobs_document_documentid
 
-          Extract content from the provided document in markdown format as an async job.  Inference parameters are resolved from the project settings first, then platform defaults when absent:  - `temperature`: project setting -> platform default  - `maxOutputTokens`: project setting -> platform default  - `enableThinking`: project setting  - `thinkingTokenBudget`: project setting  - `loopDetection`: project setting  - `randomSeed`: project setting (`random` or a fixed 64-bit integer string)  - `rasterizationDPI`: project setting -> platform default (used only when document conversion is needed upstream)  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field contains the extracted markdown. The ***thinking*** field contains the reasoning trace.  If one of the fields ***result*** or ***thinking*** is empty, the ***rawResponse*** field contains the raw model output.  and an HTTP code 206 is returned.  #### Error Responses: `404 Not Found` - If a **Project** or **Document** with the specified ID does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or access the **Document**,  or if the user's billing quota is exceeded.
+          Extract content from the provided document in markdown format as an async job.  Inference parameters are resolved from the project settings first, then platform defaults when absent:  - `topP`, `topK`: project setting -> platform default  - `temperature`: project setting -> platform default  - `maxOutputTokens`: project setting -> platform default  - `enableThinking`: project setting  - `thinkingTokenBudget`: project setting  - `loopDetection`: project setting  - `randomSeed`: project setting (`random` or a fixed 64-bit integer string)  - `rasterizationDPI`: project setting -> platform default (used only when document conversion is needed upstream)  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field contains the extracted markdown. The ***thinking*** field contains the reasoning trace.  If one of the fields ***result*** or ***thinking*** is empty, the ***rawResponse*** field contains the raw model output.  and an HTTP code 206 is returned.  #### Error Responses: `404 Not Found` - If a **Project** or **Document** with the specified ID does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or access the **Document**,  or if the user's billing quota is exceeded.
 
         :param content_project_id: Unique content extraction project identifier. (required)
         :type content_project_id: str
@@ -443,7 +443,7 @@ class InferenceApi:
         """
         post_api_localization_jobs_document_documentid
 
-         Start an asynchronous localization job, without a project, from an existing **Document** and a supplied extraction. The model locates each value of the extraction in the document pages and returns `{page, bbox}` boxes. The document must contain image pages.  #### Request JSON: ```json {   \"extraction\": {     \"invoiceNumber\": \"INV-001\",     \"vendor\": \"ACME Corp\",     \"total\": \"120 €\"   },   \"settings\": {     \"temperature\": 0.2,     \"maxOutputTokens\": \"2048\",     \"loopDetection\": true,     \"randomSeed\": \"42\"   } } ```  #### Fields: `extraction` is required: a non-empty JSON object, usually the result of a structured extraction on the same document. An empty extraction is rejected with `400 Bad Request`.  `settings` is optional. Supported keys are `temperature`, `maxOutputTokens`, `loopDetection` and `randomSeed`. Omitted settings use the defaults: temperature 0.2, `maxOutputTokens` `\"120000\"` (`\"Unlimited\"` for no limit), loop detection enabled, and `randomSeed` `\"2022\"`. `randomSeed` must be a string containing a 64-bit integer or `\"random\"`.  #### Error Responses: `400 Bad Request` - If the extraction is empty, the request body is invalid, or the **Document** has no image pages.  `404 Not Found` - If a **Document** with the specified `documentId` does not exist.  `403 Forbidden` - If the user does not have permission to use this **Document**, or if localization is disabled for this instance.  #### Response: Returns a JSON containing the job ID, for example `{\"jobId\": \"...\"}`. Poll GET `/api/jobs/{jobId}/status`, then retrieve the completed result with GET `/api/localization/jobs/{jobId}`. The billing quota is checked when the job runs, not when it is created.
+         Start an asynchronous localization job, without a project, from an existing **Document** and a supplied extraction. The model locates each value of the extraction in the document pages and returns `{page, bbox}` boxes. The document must contain image pages.  #### Request JSON: ```json {   \"extraction\": {     \"invoiceNumber\": \"INV-001\",     \"vendor\": \"ACME Corp\",     \"total\": \"120 €\"   },   \"settings\": {     \"temperature\": 0.2,     \"topP\": 0.95,     \"topK\": 20,     \"maxOutputTokens\": \"2048\",     \"loopDetection\": true,     \"randomSeed\": \"42\"   } } ```  #### Fields: `extraction` is required: a non-empty JSON object, usually the result of a structured extraction on the same document. An empty extraction is rejected with `400 Bad Request`.  `settings` is optional. Supported keys are `temperature`, `topP`, `topK`, `maxOutputTokens`, `loopDetection` and `randomSeed`. Omitted settings use the defaults: temperature 0.2, `maxOutputTokens` `\"120000\"` (`\"Unlimited\"` for no limit), loop detection enabled, and `randomSeed` `\"2022\"`. Top P defaults to 0.95 and Top K to 20. Use `\"topK\": \"disabled\"` to disable filtering by token count. `randomSeed` must be a string containing a 64-bit integer or `\"random\"`.  #### Error Responses: `400 Bad Request` - If the extraction is empty, the request body is invalid, or the **Document** has no image pages.  `404 Not Found` - If a **Document** with the specified `documentId` does not exist.  `403 Forbidden` - If the user does not have permission to use this **Document**, or if localization is disabled for this instance.  #### Response: Returns a JSON containing the job ID, for example `{\"jobId\": \"...\"}`. Poll GET `/api/jobs/{jobId}/status`, then retrieve the completed result with GET `/api/localization/jobs/{jobId}`. The billing quota is checked when the job runs, not when it is created.
 
         :param document_id: (required)
         :type document_id: str
@@ -543,7 +543,7 @@ class InferenceApi:
         """
         post_api_localization_jobs_document_documentid
 
-         Start an asynchronous localization job, without a project, from an existing **Document** and a supplied extraction. The model locates each value of the extraction in the document pages and returns `{page, bbox}` boxes. The document must contain image pages.  #### Request JSON: ```json {   \"extraction\": {     \"invoiceNumber\": \"INV-001\",     \"vendor\": \"ACME Corp\",     \"total\": \"120 €\"   },   \"settings\": {     \"temperature\": 0.2,     \"maxOutputTokens\": \"2048\",     \"loopDetection\": true,     \"randomSeed\": \"42\"   } } ```  #### Fields: `extraction` is required: a non-empty JSON object, usually the result of a structured extraction on the same document. An empty extraction is rejected with `400 Bad Request`.  `settings` is optional. Supported keys are `temperature`, `maxOutputTokens`, `loopDetection` and `randomSeed`. Omitted settings use the defaults: temperature 0.2, `maxOutputTokens` `\"120000\"` (`\"Unlimited\"` for no limit), loop detection enabled, and `randomSeed` `\"2022\"`. `randomSeed` must be a string containing a 64-bit integer or `\"random\"`.  #### Error Responses: `400 Bad Request` - If the extraction is empty, the request body is invalid, or the **Document** has no image pages.  `404 Not Found` - If a **Document** with the specified `documentId` does not exist.  `403 Forbidden` - If the user does not have permission to use this **Document**, or if localization is disabled for this instance.  #### Response: Returns a JSON containing the job ID, for example `{\"jobId\": \"...\"}`. Poll GET `/api/jobs/{jobId}/status`, then retrieve the completed result with GET `/api/localization/jobs/{jobId}`. The billing quota is checked when the job runs, not when it is created.
+         Start an asynchronous localization job, without a project, from an existing **Document** and a supplied extraction. The model locates each value of the extraction in the document pages and returns `{page, bbox}` boxes. The document must contain image pages.  #### Request JSON: ```json {   \"extraction\": {     \"invoiceNumber\": \"INV-001\",     \"vendor\": \"ACME Corp\",     \"total\": \"120 €\"   },   \"settings\": {     \"temperature\": 0.2,     \"topP\": 0.95,     \"topK\": 20,     \"maxOutputTokens\": \"2048\",     \"loopDetection\": true,     \"randomSeed\": \"42\"   } } ```  #### Fields: `extraction` is required: a non-empty JSON object, usually the result of a structured extraction on the same document. An empty extraction is rejected with `400 Bad Request`.  `settings` is optional. Supported keys are `temperature`, `topP`, `topK`, `maxOutputTokens`, `loopDetection` and `randomSeed`. Omitted settings use the defaults: temperature 0.2, `maxOutputTokens` `\"120000\"` (`\"Unlimited\"` for no limit), loop detection enabled, and `randomSeed` `\"2022\"`. Top P defaults to 0.95 and Top K to 20. Use `\"topK\": \"disabled\"` to disable filtering by token count. `randomSeed` must be a string containing a 64-bit integer or `\"random\"`.  #### Error Responses: `400 Bad Request` - If the extraction is empty, the request body is invalid, or the **Document** has no image pages.  `404 Not Found` - If a **Document** with the specified `documentId` does not exist.  `403 Forbidden` - If the user does not have permission to use this **Document**, or if localization is disabled for this instance.  #### Response: Returns a JSON containing the job ID, for example `{\"jobId\": \"...\"}`. Poll GET `/api/jobs/{jobId}/status`, then retrieve the completed result with GET `/api/localization/jobs/{jobId}`. The billing quota is checked when the job runs, not when it is created.
 
         :param document_id: (required)
         :type document_id: str
@@ -643,7 +643,7 @@ class InferenceApi:
         """
         post_api_localization_jobs_document_documentid
 
-         Start an asynchronous localization job, without a project, from an existing **Document** and a supplied extraction. The model locates each value of the extraction in the document pages and returns `{page, bbox}` boxes. The document must contain image pages.  #### Request JSON: ```json {   \"extraction\": {     \"invoiceNumber\": \"INV-001\",     \"vendor\": \"ACME Corp\",     \"total\": \"120 €\"   },   \"settings\": {     \"temperature\": 0.2,     \"maxOutputTokens\": \"2048\",     \"loopDetection\": true,     \"randomSeed\": \"42\"   } } ```  #### Fields: `extraction` is required: a non-empty JSON object, usually the result of a structured extraction on the same document. An empty extraction is rejected with `400 Bad Request`.  `settings` is optional. Supported keys are `temperature`, `maxOutputTokens`, `loopDetection` and `randomSeed`. Omitted settings use the defaults: temperature 0.2, `maxOutputTokens` `\"120000\"` (`\"Unlimited\"` for no limit), loop detection enabled, and `randomSeed` `\"2022\"`. `randomSeed` must be a string containing a 64-bit integer or `\"random\"`.  #### Error Responses: `400 Bad Request` - If the extraction is empty, the request body is invalid, or the **Document** has no image pages.  `404 Not Found` - If a **Document** with the specified `documentId` does not exist.  `403 Forbidden` - If the user does not have permission to use this **Document**, or if localization is disabled for this instance.  #### Response: Returns a JSON containing the job ID, for example `{\"jobId\": \"...\"}`. Poll GET `/api/jobs/{jobId}/status`, then retrieve the completed result with GET `/api/localization/jobs/{jobId}`. The billing quota is checked when the job runs, not when it is created.
+         Start an asynchronous localization job, without a project, from an existing **Document** and a supplied extraction. The model locates each value of the extraction in the document pages and returns `{page, bbox}` boxes. The document must contain image pages.  #### Request JSON: ```json {   \"extraction\": {     \"invoiceNumber\": \"INV-001\",     \"vendor\": \"ACME Corp\",     \"total\": \"120 €\"   },   \"settings\": {     \"temperature\": 0.2,     \"topP\": 0.95,     \"topK\": 20,     \"maxOutputTokens\": \"2048\",     \"loopDetection\": true,     \"randomSeed\": \"42\"   } } ```  #### Fields: `extraction` is required: a non-empty JSON object, usually the result of a structured extraction on the same document. An empty extraction is rejected with `400 Bad Request`.  `settings` is optional. Supported keys are `temperature`, `topP`, `topK`, `maxOutputTokens`, `loopDetection` and `randomSeed`. Omitted settings use the defaults: temperature 0.2, `maxOutputTokens` `\"120000\"` (`\"Unlimited\"` for no limit), loop detection enabled, and `randomSeed` `\"2022\"`. Top P defaults to 0.95 and Top K to 20. Use `\"topK\": \"disabled\"` to disable filtering by token count. `randomSeed` must be a string containing a 64-bit integer or `\"random\"`.  #### Error Responses: `400 Bad Request` - If the extraction is empty, the request body is invalid, or the **Document** has no image pages.  `404 Not Found` - If a **Document** with the specified `documentId` does not exist.  `403 Forbidden` - If the user does not have permission to use this **Document**, or if localization is disabled for this instance.  #### Response: Returns a JSON containing the job ID, for example `{\"jobId\": \"...\"}`. Poll GET `/api/jobs/{jobId}/status`, then retrieve the completed result with GET `/api/localization/jobs/{jobId}`. The billing quota is checked when the job runs, not when it is created.
 
         :param document_id: (required)
         :type document_id: str
@@ -820,7 +820,7 @@ class InferenceApi:
         """
         post_api_localization_jobs_from_extraction_sourcejobid
 
-         Start localization inference from a completed structured extraction job, with or without a project. The extraction is taken from the source job's result; the request has no body. The extraction must have no partial error, and its document must contain image pages. Uses the source job's temperature, maxOutputTokens, loopDetection and randomSeed settings.  #### Error Responses: `400 Bad Request` - If the source job is not a structured extraction job, did not complete (failed, timed out or canceled),  has a partial error, or its document has no image pages.  `404 Not Found` - If a job with the specified `sourceJobId` does not exist.  `403 Forbidden` - If the user does not have permission to access the source job, or if localization is disabled for this instance.  #### Response: Returns a JSON containing the job ID, for example `{\"jobId\": \"...\"}`. Poll GET `/api/jobs/{jobId}/status`, then retrieve the completed result with GET `/api/localization/jobs/{jobId}`. The billing quota is checked when the job runs, not when it is created.
+         Start localization inference from a completed structured extraction job, with or without a project. The extraction is taken from the source job's result; the request has no body. The extraction must have no partial error, and its document must contain image pages. Uses the source job's temperature, topP, topK, maxOutputTokens, loopDetection and randomSeed settings.  #### Error Responses: `400 Bad Request` - If the source job is not a structured extraction job, did not complete (failed, timed out or canceled),  has a partial error, or its document has no image pages.  `404 Not Found` - If a job with the specified `sourceJobId` does not exist.  `403 Forbidden` - If the user does not have permission to access the source job, or if localization is disabled for this instance.  #### Response: Returns a JSON containing the job ID, for example `{\"jobId\": \"...\"}`. Poll GET `/api/jobs/{jobId}/status`, then retrieve the completed result with GET `/api/localization/jobs/{jobId}`. The billing quota is checked when the job runs, not when it is created.
 
         :param source_job_id: (required)
         :type source_job_id: str
@@ -916,7 +916,7 @@ class InferenceApi:
         """
         post_api_localization_jobs_from_extraction_sourcejobid
 
-         Start localization inference from a completed structured extraction job, with or without a project. The extraction is taken from the source job's result; the request has no body. The extraction must have no partial error, and its document must contain image pages. Uses the source job's temperature, maxOutputTokens, loopDetection and randomSeed settings.  #### Error Responses: `400 Bad Request` - If the source job is not a structured extraction job, did not complete (failed, timed out or canceled),  has a partial error, or its document has no image pages.  `404 Not Found` - If a job with the specified `sourceJobId` does not exist.  `403 Forbidden` - If the user does not have permission to access the source job, or if localization is disabled for this instance.  #### Response: Returns a JSON containing the job ID, for example `{\"jobId\": \"...\"}`. Poll GET `/api/jobs/{jobId}/status`, then retrieve the completed result with GET `/api/localization/jobs/{jobId}`. The billing quota is checked when the job runs, not when it is created.
+         Start localization inference from a completed structured extraction job, with or without a project. The extraction is taken from the source job's result; the request has no body. The extraction must have no partial error, and its document must contain image pages. Uses the source job's temperature, topP, topK, maxOutputTokens, loopDetection and randomSeed settings.  #### Error Responses: `400 Bad Request` - If the source job is not a structured extraction job, did not complete (failed, timed out or canceled),  has a partial error, or its document has no image pages.  `404 Not Found` - If a job with the specified `sourceJobId` does not exist.  `403 Forbidden` - If the user does not have permission to access the source job, or if localization is disabled for this instance.  #### Response: Returns a JSON containing the job ID, for example `{\"jobId\": \"...\"}`. Poll GET `/api/jobs/{jobId}/status`, then retrieve the completed result with GET `/api/localization/jobs/{jobId}`. The billing quota is checked when the job runs, not when it is created.
 
         :param source_job_id: (required)
         :type source_job_id: str
@@ -1012,7 +1012,7 @@ class InferenceApi:
         """
         post_api_localization_jobs_from_extraction_sourcejobid
 
-         Start localization inference from a completed structured extraction job, with or without a project. The extraction is taken from the source job's result; the request has no body. The extraction must have no partial error, and its document must contain image pages. Uses the source job's temperature, maxOutputTokens, loopDetection and randomSeed settings.  #### Error Responses: `400 Bad Request` - If the source job is not a structured extraction job, did not complete (failed, timed out or canceled),  has a partial error, or its document has no image pages.  `404 Not Found` - If a job with the specified `sourceJobId` does not exist.  `403 Forbidden` - If the user does not have permission to access the source job, or if localization is disabled for this instance.  #### Response: Returns a JSON containing the job ID, for example `{\"jobId\": \"...\"}`. Poll GET `/api/jobs/{jobId}/status`, then retrieve the completed result with GET `/api/localization/jobs/{jobId}`. The billing quota is checked when the job runs, not when it is created.
+         Start localization inference from a completed structured extraction job, with or without a project. The extraction is taken from the source job's result; the request has no body. The extraction must have no partial error, and its document must contain image pages. Uses the source job's temperature, topP, topK, maxOutputTokens, loopDetection and randomSeed settings.  #### Error Responses: `400 Bad Request` - If the source job is not a structured extraction job, did not complete (failed, timed out or canceled),  has a partial error, or its document has no image pages.  `404 Not Found` - If a job with the specified `sourceJobId` does not exist.  `403 Forbidden` - If the user does not have permission to access the source job, or if localization is disabled for this instance.  #### Response: Returns a JSON containing the job ID, for example `{\"jobId\": \"...\"}`. Poll GET `/api/jobs/{jobId}/status`, then retrieve the completed result with GET `/api/localization/jobs/{jobId}`. The billing quota is checked when the job runs, not when it is created.
 
         :param source_job_id: (required)
         :type source_job_id: str
@@ -1161,6 +1161,23 @@ class InferenceApi:
                 description="Model temperature. Controls output diversity. Ranges between 0 and 2."
             ),
         ] = None,
+        top_p: Annotated[
+            Optional[
+                Union[
+                    Annotated[float, Field(le=1.0, strict=True, ge=0.5)],
+                    Annotated[int, Field(le=1, strict=True, ge=1)],
+                ]
+            ],
+            Field(
+                description="Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive."
+            ),
+        ] = None,
+        top_k: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit."
+            ),
+        ] = None,
         max_output_tokens: Annotated[
             Optional[StrictStr],
             Field(
@@ -1242,7 +1259,7 @@ class InferenceApi:
         """
         post_api_structured_extraction_structuredprojectid_jobs_document_documentid
 
-          Performs structured information extraction inference on the provided document as an async job.  The document must be compatible with the template of the project.  Inference **temperature** can be set in the project settings.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field is guaranteed to conform to the template.  If the model returns an invalid response, the ***result*** contains an empty template.  In this case, the raw response is additionally included in ***rawResponse*** field,  together with the error message.  If the model does not finish normally, the job result is returned with HTTP code 206,  even when post-processing recovers usable structured information. Reaching the output token limit is reported as truncation.  #### Error Responses: `404 Not Found` - If a **Project** or **Document** with the specified ID does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or access the **Document**,  or if the user's billing quota is exceeded.     #### Settings: Request settings override the project settings. Omitted settings use the project's values. New and reset projects use temperature 0.2.
+          Performs structured information extraction inference on the provided document as an async job.  The document must be compatible with the template of the project.  Inference **temperature** can be set in the project settings.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field is guaranteed to conform to the template.  If the model returns an invalid response, the ***result*** contains an empty template.  In this case, the raw response is additionally included in ***rawResponse*** field,  together with the error message.  If the model does not finish normally, the job result is returned with HTTP code 206,  even when post-processing recovers usable structured information. Reaching the output token limit is reported as truncation.  #### Error Responses: `404 Not Found` - If a **Project** or **Document** with the specified ID does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or access the **Document**,  or if the user's billing quota is exceeded.     #### Settings: Request settings override the project settings. Omitted settings use the project's values. New and reset projects use temperature 0.2, Top P 0.95 and Top K 20.
 
         :param structured_project_id: Unique structured extraction project identifier. (required)
         :type structured_project_id: str
@@ -1252,6 +1269,10 @@ class InferenceApi:
         :type x_organization_id: str
         :param temperature: Model temperature. Controls output diversity. Ranges between 0 and 2.
         :type temperature: float
+        :param top_p: Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive.
+        :type top_p: float
+        :param top_k: Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit.
+        :type top_k: str
         :param max_output_tokens: Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled.
         :type max_output_tokens: str
         :param max_example_token_number: Maximum number of tokens allocated to smart examples. Must be between 0 and 130000, within the model's context window.
@@ -1300,6 +1321,8 @@ class InferenceApi:
             document_id=document_id,
             x_organization_id=x_organization_id,
             temperature=temperature,
+            top_p=top_p,
+            top_k=top_k,
             max_output_tokens=max_output_tokens,
             max_example_token_number=max_example_token_number,
             max_example_number=max_example_number,
@@ -1356,6 +1379,23 @@ class InferenceApi:
             ],
             Field(
                 description="Model temperature. Controls output diversity. Ranges between 0 and 2."
+            ),
+        ] = None,
+        top_p: Annotated[
+            Optional[
+                Union[
+                    Annotated[float, Field(le=1.0, strict=True, ge=0.5)],
+                    Annotated[int, Field(le=1, strict=True, ge=1)],
+                ]
+            ],
+            Field(
+                description="Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive."
+            ),
+        ] = None,
+        top_k: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit."
             ),
         ] = None,
         max_output_tokens: Annotated[
@@ -1439,7 +1479,7 @@ class InferenceApi:
         """
         post_api_structured_extraction_structuredprojectid_jobs_document_documentid
 
-          Performs structured information extraction inference on the provided document as an async job.  The document must be compatible with the template of the project.  Inference **temperature** can be set in the project settings.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field is guaranteed to conform to the template.  If the model returns an invalid response, the ***result*** contains an empty template.  In this case, the raw response is additionally included in ***rawResponse*** field,  together with the error message.  If the model does not finish normally, the job result is returned with HTTP code 206,  even when post-processing recovers usable structured information. Reaching the output token limit is reported as truncation.  #### Error Responses: `404 Not Found` - If a **Project** or **Document** with the specified ID does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or access the **Document**,  or if the user's billing quota is exceeded.     #### Settings: Request settings override the project settings. Omitted settings use the project's values. New and reset projects use temperature 0.2.
+          Performs structured information extraction inference on the provided document as an async job.  The document must be compatible with the template of the project.  Inference **temperature** can be set in the project settings.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field is guaranteed to conform to the template.  If the model returns an invalid response, the ***result*** contains an empty template.  In this case, the raw response is additionally included in ***rawResponse*** field,  together with the error message.  If the model does not finish normally, the job result is returned with HTTP code 206,  even when post-processing recovers usable structured information. Reaching the output token limit is reported as truncation.  #### Error Responses: `404 Not Found` - If a **Project** or **Document** with the specified ID does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or access the **Document**,  or if the user's billing quota is exceeded.     #### Settings: Request settings override the project settings. Omitted settings use the project's values. New and reset projects use temperature 0.2, Top P 0.95 and Top K 20.
 
         :param structured_project_id: Unique structured extraction project identifier. (required)
         :type structured_project_id: str
@@ -1449,6 +1489,10 @@ class InferenceApi:
         :type x_organization_id: str
         :param temperature: Model temperature. Controls output diversity. Ranges between 0 and 2.
         :type temperature: float
+        :param top_p: Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive.
+        :type top_p: float
+        :param top_k: Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit.
+        :type top_k: str
         :param max_output_tokens: Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled.
         :type max_output_tokens: str
         :param max_example_token_number: Maximum number of tokens allocated to smart examples. Must be between 0 and 130000, within the model's context window.
@@ -1497,6 +1541,8 @@ class InferenceApi:
             document_id=document_id,
             x_organization_id=x_organization_id,
             temperature=temperature,
+            top_p=top_p,
+            top_k=top_k,
             max_output_tokens=max_output_tokens,
             max_example_token_number=max_example_token_number,
             max_example_number=max_example_number,
@@ -1553,6 +1599,23 @@ class InferenceApi:
             ],
             Field(
                 description="Model temperature. Controls output diversity. Ranges between 0 and 2."
+            ),
+        ] = None,
+        top_p: Annotated[
+            Optional[
+                Union[
+                    Annotated[float, Field(le=1.0, strict=True, ge=0.5)],
+                    Annotated[int, Field(le=1, strict=True, ge=1)],
+                ]
+            ],
+            Field(
+                description="Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive."
+            ),
+        ] = None,
+        top_k: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit."
             ),
         ] = None,
         max_output_tokens: Annotated[
@@ -1636,7 +1699,7 @@ class InferenceApi:
         """
         post_api_structured_extraction_structuredprojectid_jobs_document_documentid
 
-          Performs structured information extraction inference on the provided document as an async job.  The document must be compatible with the template of the project.  Inference **temperature** can be set in the project settings.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field is guaranteed to conform to the template.  If the model returns an invalid response, the ***result*** contains an empty template.  In this case, the raw response is additionally included in ***rawResponse*** field,  together with the error message.  If the model does not finish normally, the job result is returned with HTTP code 206,  even when post-processing recovers usable structured information. Reaching the output token limit is reported as truncation.  #### Error Responses: `404 Not Found` - If a **Project** or **Document** with the specified ID does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or access the **Document**,  or if the user's billing quota is exceeded.     #### Settings: Request settings override the project settings. Omitted settings use the project's values. New and reset projects use temperature 0.2.
+          Performs structured information extraction inference on the provided document as an async job.  The document must be compatible with the template of the project.  Inference **temperature** can be set in the project settings.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.   If the job is completed successfully, the job's output data will contain a JSON representing the extracted information.  The ***result*** field is guaranteed to conform to the template.  If the model returns an invalid response, the ***result*** contains an empty template.  In this case, the raw response is additionally included in ***rawResponse*** field,  together with the error message.  If the model does not finish normally, the job result is returned with HTTP code 206,  even when post-processing recovers usable structured information. Reaching the output token limit is reported as truncation.  #### Error Responses: `404 Not Found` - If a **Project** or **Document** with the specified ID does not exist.  `403 Forbidden` - If the user does not have permission to run inference on this **Project** or access the **Document**,  or if the user's billing quota is exceeded.     #### Settings: Request settings override the project settings. Omitted settings use the project's values. New and reset projects use temperature 0.2, Top P 0.95 and Top K 20.
 
         :param structured_project_id: Unique structured extraction project identifier. (required)
         :type structured_project_id: str
@@ -1646,6 +1709,10 @@ class InferenceApi:
         :type x_organization_id: str
         :param temperature: Model temperature. Controls output diversity. Ranges between 0 and 2.
         :type temperature: float
+        :param top_p: Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive.
+        :type top_p: float
+        :param top_k: Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit.
+        :type top_k: str
         :param max_output_tokens: Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled.
         :type max_output_tokens: str
         :param max_example_token_number: Maximum number of tokens allocated to smart examples. Must be between 0 and 130000, within the model's context window.
@@ -1694,6 +1761,8 @@ class InferenceApi:
             document_id=document_id,
             x_organization_id=x_organization_id,
             temperature=temperature,
+            top_p=top_p,
+            top_k=top_k,
             max_output_tokens=max_output_tokens,
             max_example_token_number=max_example_token_number,
             max_example_number=max_example_number,
@@ -1727,6 +1796,8 @@ class InferenceApi:
         document_id,
         x_organization_id,
         temperature,
+        top_p,
+        top_k,
         max_output_tokens,
         max_example_token_number,
         max_example_number,
@@ -1765,6 +1836,12 @@ class InferenceApi:
         # process the query parameters
         if temperature is not None:
             _query_params.append(("temperature", temperature))
+
+        if top_p is not None:
+            _query_params.append(("topP", top_p))
+
+        if top_k is not None:
+            _query_params.append(("topK", top_k))
 
         if max_output_tokens is not None:
             _query_params.append(("maxOutputTokens", max_output_tokens))

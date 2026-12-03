@@ -26,6 +26,9 @@ from numind.models.content_project_settings_response_image_width import (
 from numind.models.content_project_settings_response_rasterization_dpi import (
     ContentProjectSettingsResponseRasterizationDPI,
 )
+from numind.models.content_project_settings_response_top_k import (
+    ContentProjectSettingsResponseTopK,
+)
 
 
 class StructuredProjectSettingsResponse(BaseModel):
@@ -39,6 +42,14 @@ class StructuredProjectSettingsResponse(BaseModel):
     ] = Field(
         description="Model temperature. Controls output diversity. Ranges between 0 and 2."
     )
+    top_p: Union[
+        Annotated[float, Field(le=1.0, strict=True, ge=0.5)],
+        Annotated[int, Field(le=1, strict=True, ge=1)],
+    ] = Field(
+        description="Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive.",
+        alias="topP",
+    )
+    top_k: ContentProjectSettingsResponseTopK = Field(alias="topK")
     rasterization_dpi: ContentProjectSettingsResponseRasterizationDPI = Field(
         alias="rasterizationDPI"
     )
@@ -81,6 +92,8 @@ class StructuredProjectSettingsResponse(BaseModel):
     image_width: ContentProjectSettingsResponseImageWidth = Field(alias="imageWidth")
     __properties: ClassVar[List[str]] = [
         "temperature",
+        "topP",
+        "topK",
         "rasterizationDPI",
         "maxOutputTokens",
         "maxExampleTokenNumber",
@@ -131,6 +144,9 @@ class StructuredProjectSettingsResponse(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of top_k
+        if self.top_k:
+            _dict["topK"] = self.top_k.to_dict()
         # override the default output from pydantic by calling `to_dict()` of rasterization_dpi
         if self.rasterization_dpi:
             _dict["rasterizationDPI"] = self.rasterization_dpi.to_dict()
@@ -151,6 +167,10 @@ class StructuredProjectSettingsResponse(BaseModel):
         _obj = cls.model_validate(
             {
                 "temperature": obj.get("temperature"),
+                "topP": obj.get("topP"),
+                "topK": ContentProjectSettingsResponseTopK.from_dict(obj["topK"])
+                if obj.get("topK") is not None
+                else None,
                 "rasterizationDPI": ContentProjectSettingsResponseRasterizationDPI.from_dict(
                     obj["rasterizationDPI"]
                 )

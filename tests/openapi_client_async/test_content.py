@@ -45,6 +45,8 @@ class TestContent(unittest.TestCase):
                     updated_at = '', 
                     settings = numind.models.content_project_settings_response.ContentProjectSettingsResponse(
                         temperature = 0.0, 
+                        top_p = 0.5, 
+                        top_k = null, 
                         rasterization_dpi = null, 
                         max_output_tokens = '', 
                         enable_thinking = True, 
@@ -66,6 +68,8 @@ class TestContent(unittest.TestCase):
                     updated_at = '', 
                     settings = numind.models.content_project_settings_response.ContentProjectSettingsResponse(
                         temperature = 0.0, 
+                        top_p = 0.5, 
+                        top_k = null, 
                         rasterization_dpi = null, 
                         max_output_tokens = '', 
                         enable_thinking = True, 

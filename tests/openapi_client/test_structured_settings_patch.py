@@ -36,6 +36,8 @@ class TestStructuredSettingsPatch(unittest.TestCase):
         if include_optional:
             return StructuredSettingsPatch(
                 temperature = 0.0,
+                top_p = 0.5,
+                top_k = None,
                 rasterization_dpi = None,
                 max_output_tokens = '',
                 max_example_token_number = 0,

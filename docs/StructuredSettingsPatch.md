@@ -6,6 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **temperature** | **float** | Model temperature. Controls output diversity. Ranges between 0 and 2. | [optional] 
+**top_p** | **float** | Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive. | [optional] 
+**top_k** | [**ContentProjectSettingsResponseTopK**](ContentProjectSettingsResponseTopK.md) |  | [optional] 
 **rasterization_dpi** | [**ContentProjectSettingsResponseRasterizationDPI**](ContentProjectSettingsResponseRasterizationDPI.md) |  | [optional] 
 **max_output_tokens** | **str** | Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled. | [optional] 
 **max_example_token_number** | **int** | Maximum number of tokens allocated to smart examples. Must be between 0 and 130000, within the model&#39;s context window. | [optional] 

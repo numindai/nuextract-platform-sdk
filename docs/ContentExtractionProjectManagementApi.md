@@ -314,6 +314,8 @@ with numind.openapi_client.ApiClient(configuration) as api_client:
     content_project_id = "content_project_id_example"  # str | Unique content extraction project identifier.
     content_settings_patch = {
         "temperature": 0.8,
+        "topP": 0.95,
+        "topK": 20,
         "rasterizationDPI": "automatic",
         "maxOutputTokens": "20000",
         "enableThinking": true,
@@ -396,6 +398,8 @@ A **Project** is created with default settings:
  Setting | Default |
 ---------|---------|
  `temperature` | 0.8 |
+ `topP` | 0.95 |
+ `topK` | 20 |
  `rasterizationDPI` | `automatic` |
  `imageWidth` | `automatic` |
  `maxOutputTokens` | 20000 |
@@ -504,6 +508,8 @@ Default values are:
  Setting | Default |
 -----------|--------|
  `temperature` | 0.8 |
+ `topP` | 0.95 |
+ `topK` | 20 |
  `rasterizationDPI` | `automatic` |
  `maxOutputTokens` | 20000 |
  `enableThinking` | true |

@@ -40,7 +40,9 @@ class TestLocalizationParameters(unittest.TestCase):
                     temperature = 0.0, 
                     max_output_tokens = '', 
                     loop_detection = True, 
-                    random_seed = '', )
+                    random_seed = '', 
+                    top_p = 0.5, 
+                    top_k = null, )
             )
         else:
             return LocalizationParameters(

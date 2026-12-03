@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **example_id** | **str** | Unique example identifier, when backed by a saved project example. | [optional] 
+**example_index** | **int** | Zero-based index in the original projectless input examples. Absent for project-based examples and older results without a recorded index. | [optional] 
 **example_name** | **str** | Example name (filename if any, or the beginning of the text). | 
 **tokens_count** | **int** | Estimated tokens count of the example. | 
 **similarity** | **float** | Similarity between the document and the example. | [optional] 

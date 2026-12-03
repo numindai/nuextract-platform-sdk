@@ -49,6 +49,8 @@ class TestImportProjectResponse(unittest.TestCase):
                     shared = True, 
                     settings = numind.models.structured_project_settings_response.StructuredProjectSettingsResponse(
                         temperature = 0.0, 
+                        top_p = 0.5, 
+                        top_k = null, 
                         rasterization_dpi = null, 
                         max_output_tokens = '', 
                         max_example_token_number = 0, 
@@ -77,6 +79,8 @@ class TestImportProjectResponse(unittest.TestCase):
                     shared = True, 
                     settings = numind.models.structured_project_settings_response.StructuredProjectSettingsResponse(
                         temperature = 0.0, 
+                        top_p = 0.5, 
+                        top_k = null, 
                         rasterization_dpi = null, 
                         max_output_tokens = '', 
                         max_example_token_number = 0, 

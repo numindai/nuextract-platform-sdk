@@ -379,6 +379,7 @@ Class | Method | HTTP request | Description
  - [ContentProjectSettingsResponse](docs/ContentProjectSettingsResponse.md)
  - [ContentProjectSettingsResponseImageWidth](docs/ContentProjectSettingsResponseImageWidth.md)
  - [ContentProjectSettingsResponseRasterizationDPI](docs/ContentProjectSettingsResponseRasterizationDPI.md)
+ - [ContentProjectSettingsResponseTopK](docs/ContentProjectSettingsResponseTopK.md)
  - [ContentSettingsPatch](docs/ContentSettingsPatch.md)
  - [ConvertRequest](docs/ConvertRequest.md)
  - [CreateContentProjectRequest](docs/CreateContentProjectRequest.md)

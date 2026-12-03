@@ -26,6 +26,9 @@ from numind.models.content_project_settings_response_image_width import (
 from numind.models.content_project_settings_response_rasterization_dpi import (
     ContentProjectSettingsResponseRasterizationDPI,
 )
+from numind.models.content_project_settings_response_top_k import (
+    ContentProjectSettingsResponseTopK,
+)
 from numind.models.content_settings_patch import ContentSettingsPatch
 from numind.models.convert_request import ConvertRequest
 from numind.models.create_content_project_request import CreateContentProjectRequest

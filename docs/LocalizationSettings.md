@@ -9,6 +9,8 @@ Name | Type | Description | Notes
 **max_output_tokens** | **str** | A string containing a positive integer or Unlimited. | [optional] 
 **loop_detection** | **bool** |  | [optional] 
 **random_seed** | **str** |  | [optional] 
+**top_p** | **float** |  | [optional] 
+**top_k** | [**ContentProjectSettingsResponseTopK**](ContentProjectSettingsResponseTopK.md) |  | [optional] 
 
 ## Example
 

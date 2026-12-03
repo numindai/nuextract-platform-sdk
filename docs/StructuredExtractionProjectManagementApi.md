@@ -549,6 +549,8 @@ with numind.openapi_client.ApiClient(configuration) as api_client:
     structured_project_id = "structured_project_id_example"  # str | Unique structured extraction project identifier.
     structured_settings_patch = {
         "temperature": 0.2,
+        "topP": 0.95,
+        "topK": 20,
         "rasterizationDPI": "automatic",
         "maxOutputTokens": "120000",
         "maxExampleTokenNumber": 90000,
@@ -636,6 +638,8 @@ A **Project** is created with default settings:
  Setting | Default |
 ---------|---------|
  `temperature` | 0.2 |
+ `topP` | 0.95 |
+ `topK` | 20 |
  `rasterizationDPI` | `automatic` |
  `imageWidth` | `automatic` |
  `maxOutputTokens` | 120000 |
@@ -979,6 +983,8 @@ Default values are:
  Setting | Default |
 -----------|---------|
  `temperature` | 0.2 |
+ `topP` | 0.95 |
+ `topK` | 20 |
  `rasterizationDPI` | `automatic` |
  `imageWidth` | `automatic` |
  `maxOutputTokens` | 120000 |

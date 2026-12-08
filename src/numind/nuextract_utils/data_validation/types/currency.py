@@ -54,7 +54,7 @@ class Currency(SemanticType):
     :examples: `EUR`, `USD`, `DEM` (historical Deutsche Mark)
     """
 
-    json_schema_format = ("currency-code-ISO_4217_3chars", "currency-code")
+    json_schema_format = ("currency-code-ISO_4217_alpha3", "currency-code")
     iso_subset_type: Literal["names", "codes_alpha3"] = "codes_alpha3"
     # dictionaries to be used as ordered sets to build `country_data`
 

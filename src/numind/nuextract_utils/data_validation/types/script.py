@@ -43,7 +43,7 @@ class Script(SemanticType):
     :examples: `Latn` (Latin), `Kore` (Korean), `Deva` (Devanagari)
     """
 
-    json_schema_format = ("script-code-ISO_15924-4chars", "script-code")
+    json_schema_format = ("script-code-ISO_15924-alpha4", "script-code")
     iso_subset_type: Literal["names", "codes_alpha"] = "codes_alpha"
     # dictionaries to be used as ordered sets to build `country_data`
     mapping: MappingInterface = SCRIPTS_MAPPING

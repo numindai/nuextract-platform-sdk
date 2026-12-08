@@ -53,7 +53,7 @@ class Country(SemanticType):
     :examples: `FR` (France), `SG` (Singapore), `CSHH` (Czechoslovakia)
     """
 
-    json_schema_format = ("country-code", "country-code-ISO_3166-1_2chars")
+    json_schema_format = ("country-code-ISO_3166-1_alpha2", "country-code")
     iso_subset_type: Literal["names", "codes_alpha2", "codes_alpha3"] = "codes_alpha2"
     # dictionaries to be used as ordered sets to build `country_data`
     names: dict[str, None] = COUNTRY_NAMES  # Title case

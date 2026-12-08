@@ -57,7 +57,7 @@ class Language(SemanticType):
     :examples: `eng` (English), `fra` (French), `cos` (Corsican)
     """
 
-    json_schema_format = ("language-code-ISO_639-3_3chars", "language-code")
+    json_schema_format = ("language-code-ISO_639-3_alpha3", "language-code")
     iso_subset_type: Literal["names", "codes_alpha2", "codes_alpha3"] = "codes_alpha3"
     mapping: MappingInterface = LANGUAGES_MAPPING
     names: set[str] = ClassCachedProperty(

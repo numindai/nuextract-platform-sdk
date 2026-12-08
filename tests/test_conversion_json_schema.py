@@ -98,7 +98,7 @@ TEST_CASES_NUEXTRACT_TO_JSON_SCHEMA = [
                     "type": "array",
                 },
                 "countries": {
-                    "format": "country-code",
+                    "format": "country-code-ISO_3166-1_alpha2",
                     "type": ["string", "null"],
                 },
                 "regions": {
@@ -106,15 +106,15 @@ TEST_CASES_NUEXTRACT_TO_JSON_SCHEMA = [
                     "type": ["string", "null"],
                 },
                 "currencies": {
-                    "format": "currency-code-ISO_4217_3chars",
+                    "format": "currency-code-ISO_4217_alpha3",
                     "type": ["string", "null"],
                 },
                 "languages": {
-                    "format": "language-code-ISO_639-3_3chars",
+                    "format": "language-code-ISO_639-3_alpha3",
                     "type": ["string", "null"],
                 },
                 "scripts": {
-                    "format": "script-code-ISO_15924-4chars",
+                    "format": "script-code-ISO_15924-alpha4",
                     "type": ["string", "null"],
                 },
                 "language-tags": {
@@ -167,7 +167,7 @@ def _load_json_schema_to_template_cases() -> list[tuple[dict, dict]]:
                         "anyOf": [
                             {
                                 "type": "string",
-                                "description": "country-code-ISO_3166-1_2chars",
+                                "description": "country-code-ISO_3166-1_alpha2",
                             },
                             {"type": "null"},
                         ]

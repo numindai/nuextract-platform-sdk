@@ -29,7 +29,7 @@ class Supplier(BaseModel):
     name: str
     country: Annotated[
         str,
-        Field(json_schema_extra={"format": "country-code-ISO_3166-1_2chars"}),
+        Field(json_schema_extra={"format": "country-code-ISO_3166-1_alpha2"}),
     ]
     established_on: date | None
 

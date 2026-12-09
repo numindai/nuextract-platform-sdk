@@ -9,6 +9,7 @@ import time
 from pathlib import Path
 
 from pydantic import BaseModel, StrictStr
+from pydantic.alias_generators import to_camel
 
 from .constants import NUMIND_API_KEY_ENV_VAR_NAME
 from .models import (
@@ -69,17 +70,6 @@ from .openapi_client_async import (
 
 JOB_STATUS_COMPLETED = "completed"
 JOB_POLLING_DELAY_SECONDS = 4
-STRUCTURED_EXTRACTION_SETTING_NAMES = {
-    "temperature": "temperature",
-    "dpi": "rasterizationDPI",
-    "max_output_tokens": "maxOutputTokens",
-    "degraded_mode": "degradedMode",
-    "max_example_token_number": "maxExampleTokenNumber",
-    "max_example_number": "maxExampleNumber",
-    "min_example_similarity": "minExampleSimilarity",
-    "enable_thinking": "enableThinking",
-    "random_seed": "randomSeed",
-}
 
 
 class FailedJobStatusResponse(JobStatusResponse):
@@ -146,11 +136,10 @@ class NuMind(
         :param job_status_polling_delay: seconds to wait between job status requests.
         :param raise_on_job_fail: whether to raise when the job fails. If false, return
             the terminal job status and failure reason.
-        :param kwargs: structured extraction settings, such as ``temperature``, and
+        :param kwargs: snake_case extraction settings, such as ``image_width``, and
             submission options such as ``timeout``.
         :return: extraction result, or failed job details when raising is disabled.
         :raises ValueError: if exactly one document input is not provided.
-        :raises KeyError: if an unknown extraction setting is provided.
         :raises RuntimeError: if the extraction job fails and ``raise_on_job_fail`` is
             true.
         """
@@ -356,11 +345,10 @@ class NuMindAsync(
         :param job_status_polling_delay: seconds to wait between job status requests.
         :param raise_on_job_fail: whether to raise when the job fails. If false, return
             the terminal job status and failure reason.
-        :param kwargs: structured extraction settings, such as ``temperature``, and
+        :param kwargs: snake_case extraction settings, such as ``image_width``, and
             submission options such as ``timeout``.
         :return: extraction result, or failed job details when raising is disabled.
         :raises ValueError: if exactly one document input is not provided.
-        :raises KeyError: if an unknown extraction setting is provided.
         :raises RuntimeError: if the extraction job fails and ``raise_on_job_fail`` is
             true.
         """
@@ -565,7 +553,6 @@ def _prepare_structured_extraction_job(
     :param extraction_settings: inference settings using SDK argument names.
     :return: serialized manifest, document bytes, and ordered example files.
     :raises ValueError: if exactly one document input is not provided.
-    :raises KeyError: if an unknown extraction setting is provided.
     """
     if bool(input_text is None) ^ bool(input_file is not None):
         msg = (
@@ -591,7 +578,11 @@ def _prepare_structured_extraction_job(
     )
     request_settings.update(
         {
-            STRUCTURED_EXTRACTION_SETTING_NAMES[setting_name]: setting_value
+            (
+                "rasterizationDPI"
+                if setting_name in {"dpi", "rasterization_dpi"}
+                else to_camel(setting_name)
+            ): setting_value
             for setting_name, setting_value in extraction_settings.items()
             if setting_value is not None
         }

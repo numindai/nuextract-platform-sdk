@@ -23,14 +23,16 @@ if TYPE_CHECKING:
 @pytest.mark.parametrize("async_client", [False, True], ids=["sync", "async"])
 @pytest.mark.parametrize("rasterization_dpi", [200, "automatic"])
 @pytest.mark.parametrize("image_width", [640, "automatic", "original"])
+@pytest.mark.parametrize("use_convert_request", [False, True])
 async def test_extract_structured_data_submits_and_polls(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
     async_client: bool,
     rasterization_dpi: int | str,
     image_width: int | str,
+    use_convert_request: bool,
 ) -> None:
-    """Submit scalar DPI and image width with examples, then poll the mocked job."""
+    """Serialize documented settings and examples, then poll the mocked job."""
     example_path = tmp_path / "example.txt"
     example_path.write_bytes(b"file example")
     client = NuMindAsync(client=object()) if async_client else NuMind(client=object())
@@ -57,6 +59,18 @@ async def test_extract_structured_data_submits_and_polls(
         sleep,
     )
 
+    image_settings = {"dpi": rasterization_dpi, "image_width": image_width}
+    if use_convert_request:
+        image_settings = {
+            "convert_request": ConvertRequest.from_dict(
+                {
+                    "rasterizationDPI": rasterization_dpi,
+                    "tokenBudgetType": "all-pages",
+                    "imageWidth": image_width,
+                }
+            )
+        }
+
     result = client.extract_structured_data(
         template='{"value": "string"}',
         instructions="Extract the value.",
@@ -65,16 +79,20 @@ async def test_extract_structured_data_submits_and_polls(
             ("text example", '{"value": "first"}'),
             (example_path, {"value": "second"}),
         ],
-        convert_request=ConvertRequest.from_dict(
-            {
-                "rasterizationDPI": rasterization_dpi,
-                "tokenBudgetType": "all-pages",
-                "imageWidth": image_width,
-            }
-        ),
         job_status_polling_delay=0.25,
+        temperature=0.25,
+        top_p=0.95,
+        top_k=20,
         max_output_tokens="500",
+        max_example_token_number=12000,
+        max_example_number="3",
+        min_example_similarity=0,
+        enable_thinking=True,
+        thinking_token_budget=str(400),
+        loop_detection=False,
+        random_seed="99",
         timeout="10m",
+        **image_settings,
     )
     if async_client:
         result = await result
@@ -84,9 +102,19 @@ async def test_extract_structured_data_submits_and_polls(
         "schema": {"value": "string"},
         "instructions": "Extract the value.",
         "settings": {
+            "temperature": 0.25,
+            "topP": 0.95,
+            "topK": 20,
             "rasterizationDPI": rasterization_dpi,
             "imageWidth": image_width,
             "maxOutputTokens": "500",
+            "maxExampleTokenNumber": 12000,
+            "maxExampleNumber": "3",
+            "minExampleSimilarity": 0,
+            "enableThinking": True,
+            "thinkingTokenBudget": "400",
+            "loopDetection": False,
+            "randomSeed": "99",
         },
         "examples": [
             {"result": {"value": "first"}},

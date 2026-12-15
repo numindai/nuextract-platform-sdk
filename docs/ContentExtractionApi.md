@@ -102,7 +102,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **post_api_content_extraction_jobs**
-> JobIdResponse post_api_content_extraction_jobs(file, x_organization_id=x_organization_id, project_id=project_id, temperature=temperature, top_p=top_p, top_k=top_k, rasterization_dpi=rasterization_dpi, max_output_tokens=max_output_tokens, enable_thinking=enable_thinking, thinking_token_budget=thinking_token_budget, loop_detection=loop_detection, random_seed=random_seed, image_width=image_width, timeout=timeout, low_priority=low_priority)
+> JobIdResponse post_api_content_extraction_jobs(file, x_organization_id=x_organization_id, project_id=project_id, temperature=temperature, top_p=top_p, top_k=top_k, rasterization_dpi=rasterization_dpi, image_width=image_width, preferred_modality=preferred_modality, max_output_tokens=max_output_tokens, enable_thinking=enable_thinking, thinking_token_budget=thinking_token_budget, loop_detection=loop_detection, random_seed=random_seed, timeout=timeout, low_priority=low_priority)
 
 
  Extract content from the provided file in markdown format as an async job.
@@ -158,6 +158,8 @@ with numind.openapi_client.ApiClient(configuration) as api_client:
     top_p = 3.4  # float | Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive. (optional)
     top_k = "top_k_example"  # str | Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit. (optional)
     rasterization_dpi = "rasterization_dpi_example"  # str | Resolution used to convert formatted documents (PDFs, etc.) to images, in dots per inch. Use 'automatic' or an integer between 1 and 600. Numeric strings are also accepted. Ignored for files that are already images or text. (optional)
+    image_width = "image_width_example"  # str | Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed. (optional)
+    preferred_modality = "preferred_modality_example"  # str | Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent. (optional)
     max_output_tokens = "max_output_tokens_example"  # str | Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled. (optional)
     enable_thinking = True  # bool | Enable thinking/reasoning. (optional)
     thinking_token_budget = "thinking_token_budget_example"  # str | Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled. (optional)
@@ -165,8 +167,7 @@ with numind.openapi_client.ApiClient(configuration) as api_client:
         True  # bool | Stop the generation when the model repeats itself. (optional)
     )
     random_seed = "random_seed_example"  # str | Inference seed setting. Use a string containing a 64-bit integer for a fixed seed, or `random` to generate one for each inference. (optional)
-    image_width = "image_width_example"  # str | Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed. (optional)
-    timeout = "timeout_example"  # str | Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h (optional)
+    timeout = "timeout_example"  # str | Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h (optional)
     low_priority = False  # bool | Submit this job with lower scheduling priority in the job queue and inference engine. (optional) (default to False)
 
     try:
@@ -178,12 +179,13 @@ with numind.openapi_client.ApiClient(configuration) as api_client:
             top_p=top_p,
             top_k=top_k,
             rasterization_dpi=rasterization_dpi,
+            image_width=image_width,
+            preferred_modality=preferred_modality,
             max_output_tokens=max_output_tokens,
             enable_thinking=enable_thinking,
             thinking_token_budget=thinking_token_budget,
             loop_detection=loop_detection,
             random_seed=random_seed,
-            image_width=image_width,
             timeout=timeout,
             low_priority=low_priority,
         )
@@ -212,13 +214,14 @@ Name | Type | Description  | Notes
  **top_p** | **float**| Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive. | [optional] 
  **top_k** | **str**| Maximum number of candidate tokens, from 10 to 500 inclusive. Use &#39;disabled&#39; to remove the limit. | [optional] 
  **rasterization_dpi** | **str**| Resolution used to convert formatted documents (PDFs, etc.) to images, in dots per inch. Use &#39;automatic&#39; or an integer between 1 and 600. Numeric strings are also accepted. Ignored for files that are already images or text. | [optional] 
+ **image_width** | **str**| Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed. | [optional] 
+ **preferred_modality** | **str**| Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent. | [optional] 
  **max_output_tokens** | **str**| Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled. | [optional] 
  **enable_thinking** | **bool**| Enable thinking/reasoning. | [optional] 
  **thinking_token_budget** | **str**| Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled. | [optional] 
  **loop_detection** | **bool**| Stop the generation when the model repeats itself. | [optional] 
  **random_seed** | **str**| Inference seed setting. Use a string containing a 64-bit integer for a fixed seed, or &#x60;random&#x60; to generate one for each inference. | [optional] 
- **image_width** | **str**| Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed. | [optional] 
- **timeout** | **str**| Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h | [optional] 
+ **timeout** | **str**| Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h | [optional] 
  **low_priority** | **bool**| Submit this job with lower scheduling priority in the job queue and inference engine. | [optional] [default to False]
 
 ### Return type

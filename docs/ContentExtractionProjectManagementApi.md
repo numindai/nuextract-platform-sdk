@@ -317,12 +317,13 @@ with numind.openapi_client.ApiClient(configuration) as api_client:
         "topP": 0.95,
         "topK": 20,
         "rasterizationDPI": "automatic",
+        "imageWidth": "automatic",
+        "preferredModality": "image",
         "maxOutputTokens": "20000",
         "enableThinking": true,
         "thinkingTokenBudget": "15000",
         "loopDetection": true,
         "randomSeed": "2022",
-        "imageWidth": "automatic",
     }  # ContentSettingsPatch |
     x_organization_id = "x_organization_id_example"  # str | Optional organization to use for this request.   No header means that the user personal account will be used.   This token is *only* used by the _frontend_ application and *will be ignored if used with the API*. When using the api, the organization used will be the one of the api key. (optional)
 
@@ -402,6 +403,7 @@ A **Project** is created with default settings:
  `topK` | 20 |
  `rasterizationDPI` | `automatic` |
  `imageWidth` | `automatic` |
+ `preferredModality` | `image` |
  `maxOutputTokens` | 20000 |
  `enableThinking` | true |
  `thinkingTokenBudget` | 15000 (`Unlimited` for no limit) |

@@ -4,12 +4,236 @@ All URIs are relative to *https://nuextract.ai*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
+[**post_api_confidence_scoring_jobs_document_documentid**](InferenceApi.md#post_api_confidence_scoring_jobs_document_documentid) | **POST** /api/confidence-scoring/jobs/document/{documentId} | 
+[**post_api_confidence_scoring_jobs_from_extraction_sourcejobid**](InferenceApi.md#post_api_confidence_scoring_jobs_from_extraction_sourcejobid) | **POST** /api/confidence-scoring/jobs/from-extraction/{sourceJobId} | 
 [**post_api_content_extraction_contentprojectid_jobs_document_documentid**](InferenceApi.md#post_api_content_extraction_contentprojectid_jobs_document_documentid) | **POST** /api/content-extraction/{contentProjectId}/jobs/document/{documentId} | 
 [**post_api_localization_jobs_document_documentid**](InferenceApi.md#post_api_localization_jobs_document_documentid) | **POST** /api/localization/jobs/document/{documentId} | 
 [**post_api_localization_jobs_from_extraction_sourcejobid**](InferenceApi.md#post_api_localization_jobs_from_extraction_sourcejobid) | **POST** /api/localization/jobs/from-extraction/{sourceJobId} | 
 [**post_api_structured_extraction_structuredprojectid_jobs_document_documentid**](InferenceApi.md#post_api_structured_extraction_structuredprojectid_jobs_document_documentid) | **POST** /api/structured-extraction/{structuredProjectId}/jobs/document/{documentId} | 
 [**post_api_template_generation_jobs_document_documentid**](InferenceApi.md#post_api_template_generation_jobs_document_documentid) | **POST** /api/template-generation/jobs/document/{documentId} | 
 
+
+# **post_api_confidence_scoring_jobs_document_documentid**
+> JobIdResponse post_api_confidence_scoring_jobs_document_documentid(document_id, confidence_parameters, x_organization_id=x_organization_id, timeout=timeout, low_priority=low_priority)
+
+Start confidence inference from an existing document and explicit inputs.
+Supply `template`, a non-empty `extraction` object, optional `instructions` (default empty),
+optional `examples` containing `{ "documentId": "doc_...", "result": { "total": "120 €" } }`,
+and optional `settings.preferredModality` (`"image"`, `"text"`, or `"image_and_text"`; default `"image"`).
+All documents must belong to the active scope.
+Example order is preserved; no example selection is performed.
+Returns a job ID immediately. Poll `GET /api/jobs/{jobId}/status`, then read
+`GET /api/confidence-scoring/jobs/{jobId}`. Jobs also support the common job event stream.
+`timeout` and `lowPriority` follow the other inference endpoints.
+Confidence calls are free. Token counts are recorded for usage reporting.
+
+
+### Example
+
+* OAuth Authentication (oauth2Auth):
+
+```python
+import numind.openapi_client
+from numind.models.confidence_parameters import ConfidenceParameters
+from numind.models.job_id_response import JobIdResponse
+from numind.openapi_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://nuextract.ai
+# See configuration.py for a list of all supported configuration parameters.
+configuration = numind.openapi_client.Configuration(host="https://nuextract.ai")
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
+# Enter a context with an instance of the API client
+with numind.openapi_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = numind.openapi_client.InferenceApi(api_client)
+    document_id = "document_id_example"  # str |
+    confidence_parameters = {
+        "template": {"total": "string"},
+        "extraction": {"total": "120 €"},
+        "instructions": "",
+        "settings": {"preferredModality": "image"},
+        "type": "object",
+    }  # ConfidenceParameters |
+    x_organization_id = "x_organization_id_example"  # str | Optional organization to use for this request.   No header means that the user personal account will be used.   This token is *only* used by the _frontend_ application and *will be ignored if used with the API*. When using the api, the organization used will be the one of the api key. (optional)
+    timeout = "timeout_example"  # str | Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h (optional)
+    low_priority = False  # bool | Submit this job with lower scheduling priority in the job queue and inference engine. (optional) (default to False)
+
+    try:
+        api_response = (
+            api_instance.post_api_confidence_scoring_jobs_document_documentid(
+                document_id,
+                confidence_parameters,
+                x_organization_id=x_organization_id,
+                timeout=timeout,
+                low_priority=low_priority,
+            )
+        )
+        print(
+            "The response of InferenceApi->post_api_confidence_scoring_jobs_document_documentid:\n"
+        )
+        pprint(api_response)
+    except Exception as e:
+        print(
+            "Exception when calling InferenceApi->post_api_confidence_scoring_jobs_document_documentid: %s\n"
+            % e
+        )
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **document_id** | **str**|  | 
+ **confidence_parameters** | [**ConfidenceParameters**](ConfidenceParameters.md)|  | 
+ **x_organization_id** | **str**| Optional organization to use for this request.   No header means that the user personal account will be used.   This token is *only* used by the _frontend_ application and *will be ignored if used with the API*. When using the api, the organization used will be the one of the api key. | [optional] 
+ **timeout** | **str**| Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h | [optional] 
+ **low_priority** | **bool**| Submit this job with lower scheduling priority in the job queue and inference engine. | [optional] [default to False]
+
+### Return type
+
+[**JobIdResponse**](JobIdResponse.md)
+
+### Authorization
+
+[oauth2Auth](../README.md#oauth2Auth)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
+**400** | Invalid request or job not completed (JobNotCompleted). |  -  |
+**401** | Missing or invalid authentication. |  -  |
+**403** | Confidence is disabled or access is denied. |  -  |
+**404** | Job, project or document not found in the active scope. |  -  |
+**500** | Invalid stored job data or internal error. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **post_api_confidence_scoring_jobs_from_extraction_sourcejobid**
+> JobIdResponse post_api_confidence_scoring_jobs_from_extraction_sourcejobid(source_job_id, x_organization_id=x_organization_id, timeout=timeout, low_priority=low_priority)
+
+Start confidence inference from a completed structured extraction job, with or without a project.
+Uses the recorded template, instructions, extraction, preferred modality and selected example references.
+Project examples are read by their recorded IDs; projectless examples use their recorded input indices.
+Missing examples are skipped in selected order, without replacements. Project example contents are read
+as they currently exist, including their document and expected result.
+We recommend keeping the project locked from before the source extraction starts through the confidence request
+so that its examples remain unchanged. Locking the project after an example was edited does not restore
+the example used by the source extraction. If examples have changed, use an explicit-input endpoint instead:
+`POST /api/confidence-scoring/jobs/document/{documentId}` or `POST /api/confidence-scoring/jobs`, supplying the original
+example documents and expected results.
+Older jobs missing required template, instructions or selected example references
+must use one of the explicit-input endpoints instead. Incomplete or partial extractions are rejected.
+Returns a job ID immediately. Poll `GET /api/jobs/{jobId}/status`, then read
+`GET /api/confidence-scoring/jobs/{jobId}`. Jobs also support the common job event stream.
+`timeout` and `lowPriority` follow the other inference endpoints.
+Confidence calls are free. Token counts are recorded for usage reporting.
+
+
+### Example
+
+* OAuth Authentication (oauth2Auth):
+
+```python
+import numind.openapi_client
+from numind.models.job_id_response import JobIdResponse
+from numind.openapi_client.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://nuextract.ai
+# See configuration.py for a list of all supported configuration parameters.
+configuration = numind.openapi_client.Configuration(host="https://nuextract.ai")
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+configuration.access_token = os.environ["ACCESS_TOKEN"]
+
+# Enter a context with an instance of the API client
+with numind.openapi_client.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = numind.openapi_client.InferenceApi(api_client)
+    source_job_id = "source_job_id_example"  # str |
+    x_organization_id = "x_organization_id_example"  # str | Optional organization to use for this request.   No header means that the user personal account will be used.   This token is *only* used by the _frontend_ application and *will be ignored if used with the API*. When using the api, the organization used will be the one of the api key. (optional)
+    timeout = "timeout_example"  # str | Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h (optional)
+    low_priority = False  # bool | Submit this job with lower scheduling priority in the job queue and inference engine. (optional) (default to False)
+
+    try:
+        api_response = (
+            api_instance.post_api_confidence_scoring_jobs_from_extraction_sourcejobid(
+                source_job_id,
+                x_organization_id=x_organization_id,
+                timeout=timeout,
+                low_priority=low_priority,
+            )
+        )
+        print(
+            "The response of InferenceApi->post_api_confidence_scoring_jobs_from_extraction_sourcejobid:\n"
+        )
+        pprint(api_response)
+    except Exception as e:
+        print(
+            "Exception when calling InferenceApi->post_api_confidence_scoring_jobs_from_extraction_sourcejobid: %s\n"
+            % e
+        )
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **source_job_id** | **str**|  | 
+ **x_organization_id** | **str**| Optional organization to use for this request.   No header means that the user personal account will be used.   This token is *only* used by the _frontend_ application and *will be ignored if used with the API*. When using the api, the organization used will be the one of the api key. | [optional] 
+ **timeout** | **str**| Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h | [optional] 
+ **low_priority** | **bool**| Submit this job with lower scheduling priority in the job queue and inference engine. | [optional] [default to False]
+
+### Return type
+
+[**JobIdResponse**](JobIdResponse.md)
+
+### Authorization
+
+[oauth2Auth](../README.md#oauth2Auth)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
+**400** | Invalid request or job not completed (JobNotCompleted). |  -  |
+**401** | Missing or invalid authentication. |  -  |
+**403** | Confidence is disabled or access is denied. |  -  |
+**404** | Job, project or document not found in the active scope. |  -  |
+**500** | Invalid stored job data or internal error. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **post_api_content_extraction_contentprojectid_jobs_document_documentid**
 > JobIdResponse post_api_content_extraction_contentprojectid_jobs_document_documentid(content_project_id, document_id, x_organization_id=x_organization_id, timeout=timeout, low_priority=low_priority)
@@ -69,7 +293,7 @@ with numind.openapi_client.ApiClient(configuration) as api_client:
     content_project_id = "content_project_id_example"  # str | Unique content extraction project identifier.
     document_id = "document_id_example"  # str | Unique document identifier.
     x_organization_id = "x_organization_id_example"  # str | Optional organization to use for this request.   No header means that the user personal account will be used.   This token is *only* used by the _frontend_ application and *will be ignored if used with the API*. When using the api, the organization used will be the one of the api key. (optional)
-    timeout = "timeout_example"  # str | Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h (optional)
+    timeout = "timeout_example"  # str | Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h (optional)
     low_priority = False  # bool | Submit this job with lower scheduling priority in the job queue and inference engine. (optional) (default to False)
 
     try:
@@ -101,7 +325,7 @@ Name | Type | Description  | Notes
  **content_project_id** | **str**| Unique content extraction project identifier. | 
  **document_id** | **str**| Unique document identifier. | 
  **x_organization_id** | **str**| Optional organization to use for this request.   No header means that the user personal account will be used.   This token is *only* used by the _frontend_ application and *will be ignored if used with the API*. When using the api, the organization used will be the one of the api key. | [optional] 
- **timeout** | **str**| Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h | [optional] 
+ **timeout** | **str**| Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h | [optional] 
  **low_priority** | **bool**| Submit this job with lower scheduling priority in the job queue and inference engine. | [optional] [default to False]
 
 ### Return type
@@ -216,7 +440,7 @@ with numind.openapi_client.ApiClient(configuration) as api_client:
         },
     }  # LocalizationParameters |
     x_organization_id = "x_organization_id_example"  # str | Optional organization to use for this request.   No header means that the user personal account will be used.   This token is *only* used by the _frontend_ application and *will be ignored if used with the API*. When using the api, the organization used will be the one of the api key. (optional)
-    timeout = "timeout_example"  # str | Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h (optional)
+    timeout = "timeout_example"  # str | Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h (optional)
     low_priority = False  # bool | Submit this job with lower scheduling priority in the job queue and inference engine. (optional) (default to False)
 
     try:
@@ -248,7 +472,7 @@ Name | Type | Description  | Notes
  **document_id** | **str**|  | 
  **localization_parameters** | [**LocalizationParameters**](LocalizationParameters.md)|  | 
  **x_organization_id** | **str**| Optional organization to use for this request.   No header means that the user personal account will be used.   This token is *only* used by the _frontend_ application and *will be ignored if used with the API*. When using the api, the organization used will be the one of the api key. | [optional] 
- **timeout** | **str**| Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h | [optional] 
+ **timeout** | **str**| Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h | [optional] 
  **low_priority** | **bool**| Submit this job with lower scheduling priority in the job queue and inference engine. | [optional] [default to False]
 
 ### Return type
@@ -327,7 +551,7 @@ with numind.openapi_client.ApiClient(configuration) as api_client:
     api_instance = numind.openapi_client.InferenceApi(api_client)
     source_job_id = "source_job_id_example"  # str |
     x_organization_id = "x_organization_id_example"  # str | Optional organization to use for this request.   No header means that the user personal account will be used.   This token is *only* used by the _frontend_ application and *will be ignored if used with the API*. When using the api, the organization used will be the one of the api key. (optional)
-    timeout = "timeout_example"  # str | Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h (optional)
+    timeout = "timeout_example"  # str | Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h (optional)
     low_priority = False  # bool | Submit this job with lower scheduling priority in the job queue and inference engine. (optional) (default to False)
 
     try:
@@ -359,7 +583,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **source_job_id** | **str**|  | 
  **x_organization_id** | **str**| Optional organization to use for this request.   No header means that the user personal account will be used.   This token is *only* used by the _frontend_ application and *will be ignored if used with the API*. When using the api, the organization used will be the one of the api key. | [optional] 
- **timeout** | **str**| Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h | [optional] 
+ **timeout** | **str**| Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h | [optional] 
  **low_priority** | **bool**| Submit this job with lower scheduling priority in the job queue and inference engine. | [optional] [default to False]
 
 ### Return type
@@ -389,7 +613,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **post_api_structured_extraction_structuredprojectid_jobs_document_documentid**
-> JobIdResponse post_api_structured_extraction_structuredprojectid_jobs_document_documentid(structured_project_id, document_id, x_organization_id=x_organization_id, temperature=temperature, top_p=top_p, top_k=top_k, max_output_tokens=max_output_tokens, max_example_token_number=max_example_token_number, max_example_number=max_example_number, min_example_similarity=min_example_similarity, enable_thinking=enable_thinking, thinking_token_budget=thinking_token_budget, loop_detection=loop_detection, random_seed=random_seed, image_width=image_width, timeout=timeout, low_priority=low_priority)
+> JobIdResponse post_api_structured_extraction_structuredprojectid_jobs_document_documentid(structured_project_id, document_id, x_organization_id=x_organization_id, temperature=temperature, top_p=top_p, top_k=top_k, image_width=image_width, preferred_modality=preferred_modality, max_output_tokens=max_output_tokens, max_example_token_number=max_example_token_number, max_example_number=max_example_number, min_example_similarity=min_example_similarity, enable_thinking=enable_thinking, thinking_token_budget=thinking_token_budget, loop_detection=loop_detection, random_seed=random_seed, timeout=timeout, low_priority=low_priority)
 
 
  Performs structured information extraction inference on the provided document as an async job.
@@ -449,6 +673,8 @@ with numind.openapi_client.ApiClient(configuration) as api_client:
     temperature = 3.4  # float | Model temperature. Controls output diversity. Ranges between 0 and 2. (optional)
     top_p = 3.4  # float | Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive. (optional)
     top_k = "top_k_example"  # str | Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit. (optional)
+    image_width = "image_width_example"  # str | Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed. (optional)
+    preferred_modality = "preferred_modality_example"  # str | Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent. (optional)
     max_output_tokens = "max_output_tokens_example"  # str | Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled. (optional)
     max_example_token_number = 56  # int | Maximum number of tokens allocated to smart examples. Must be between 0 and 130000, within the model's context window. (optional)
     max_example_number = "max_example_number_example"  # str | Maximum number of examples to use. Given as a string: 0 for no examples, a positive integer string for a limit, or Unlimited for no count limit. (optional)
@@ -459,8 +685,7 @@ with numind.openapi_client.ApiClient(configuration) as api_client:
         True  # bool | Stop the generation when the model repeats itself. (optional)
     )
     random_seed = "random_seed_example"  # str | Inference seed setting. Use a string containing a 64-bit integer for a fixed seed, or `random` to generate one for each inference. (optional)
-    image_width = "image_width_example"  # str | Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed. (optional)
-    timeout = "timeout_example"  # str | Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h (optional)
+    timeout = "timeout_example"  # str | Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h (optional)
     low_priority = False  # bool | Submit this job with lower scheduling priority in the job queue and inference engine. (optional) (default to False)
 
     try:
@@ -471,6 +696,8 @@ with numind.openapi_client.ApiClient(configuration) as api_client:
             temperature=temperature,
             top_p=top_p,
             top_k=top_k,
+            image_width=image_width,
+            preferred_modality=preferred_modality,
             max_output_tokens=max_output_tokens,
             max_example_token_number=max_example_token_number,
             max_example_number=max_example_number,
@@ -479,7 +706,6 @@ with numind.openapi_client.ApiClient(configuration) as api_client:
             thinking_token_budget=thinking_token_budget,
             loop_detection=loop_detection,
             random_seed=random_seed,
-            image_width=image_width,
             timeout=timeout,
             low_priority=low_priority,
         )
@@ -507,6 +733,8 @@ Name | Type | Description  | Notes
  **temperature** | **float**| Model temperature. Controls output diversity. Ranges between 0 and 2. | [optional] 
  **top_p** | **float**| Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive. | [optional] 
  **top_k** | **str**| Maximum number of candidate tokens, from 10 to 500 inclusive. Use &#39;disabled&#39; to remove the limit. | [optional] 
+ **image_width** | **str**| Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed. | [optional] 
+ **preferred_modality** | **str**| Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent. | [optional] 
  **max_output_tokens** | **str**| Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled. | [optional] 
  **max_example_token_number** | **int**| Maximum number of tokens allocated to smart examples. Must be between 0 and 130000, within the model&#39;s context window. | [optional] 
  **max_example_number** | **str**| Maximum number of examples to use. Given as a string: 0 for no examples, a positive integer string for a limit, or Unlimited for no count limit. | [optional] 
@@ -515,8 +743,7 @@ Name | Type | Description  | Notes
  **thinking_token_budget** | **str**| Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled. | [optional] 
  **loop_detection** | **bool**| Stop the generation when the model repeats itself. | [optional] 
  **random_seed** | **str**| Inference seed setting. Use a string containing a 64-bit integer for a fixed seed, or &#x60;random&#x60; to generate one for each inference. | [optional] 
- **image_width** | **str**| Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed. | [optional] 
- **timeout** | **str**| Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h | [optional] 
+ **timeout** | **str**| Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h | [optional] 
  **low_priority** | **bool**| Submit this job with lower scheduling priority in the job queue and inference engine. | [optional] [default to False]
 
 ### Return type
@@ -543,7 +770,7 @@ Name | Type | Description  | Notes
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 # **post_api_template_generation_jobs_document_documentid**
-> JobIdResponse post_api_template_generation_jobs_document_documentid(document_id, x_organization_id=x_organization_id, enable_thinking=enable_thinking, thinking_token_budget=thinking_token_budget, loop_detection=loop_detection, image_width=image_width, timeout=timeout, low_priority=low_priority)
+> JobIdResponse post_api_template_generation_jobs_document_documentid(document_id, x_organization_id=x_organization_id, enable_thinking=enable_thinking, thinking_token_budget=thinking_token_budget, loop_detection=loop_detection, image_width=image_width, preferred_modality=preferred_modality, timeout=timeout, low_priority=low_priority)
 
 
  Derive a template from the provided **Document** as an async job.
@@ -599,7 +826,8 @@ with numind.openapi_client.ApiClient(configuration) as api_client:
         True  # bool | Stop the generation when the model repeats itself. (optional)
     )
     image_width = "image_width_example"  # str | Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed. (optional)
-    timeout = "timeout_example"  # str | Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h (optional)
+    preferred_modality = "preferred_modality_example"  # str | Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent. (optional)
+    timeout = "timeout_example"  # str | Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h (optional)
     low_priority = False  # bool | Submit this job with lower scheduling priority in the job queue and inference engine. (optional) (default to False)
 
     try:
@@ -611,6 +839,7 @@ with numind.openapi_client.ApiClient(configuration) as api_client:
                 thinking_token_budget=thinking_token_budget,
                 loop_detection=loop_detection,
                 image_width=image_width,
+                preferred_modality=preferred_modality,
                 timeout=timeout,
                 low_priority=low_priority,
             )
@@ -639,7 +868,8 @@ Name | Type | Description  | Notes
  **thinking_token_budget** | **str**| Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled. | [optional] 
  **loop_detection** | **bool**| Stop the generation when the model repeats itself. | [optional] 
  **image_width** | **str**| Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed. | [optional] 
- **timeout** | **str**| Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h | [optional] 
+ **preferred_modality** | **str**| Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent. | [optional] 
+ **timeout** | **str**| Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h | [optional] 
  **low_priority** | **bool**| Submit this job with lower scheduling priority in the job queue and inference engine. | [optional] [default to False]
 
 ### Return type

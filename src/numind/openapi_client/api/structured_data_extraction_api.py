@@ -1,7 +1,7 @@
 """
 NuExtract Platform
 
- NB: you can also interact with this API via the [Python SDK](https://github.com/numindai/nuextract-platform-sdk).  ## Extracting Information from Documents  Once your structured extraction project is ready, submit a document to the endpoint:  `https://nuextract.ai/api/structured-extraction/{structuredProjectId}/jobs`  To use it, you need:  - To create an API key in the [Account section](https://nuextract.ai/app/user?content=api) - To replace `{structuredProjectId}` by the project ID found in the API tab of the structured extraction project  This endpoint creates an asynchronous extraction job. Use the returned `jobId` to retrieve the result from:  `https://nuextract.ai/api/structured-extraction/jobs/{structuredExtractionJobId}`  You can test your extraction endpoint in your terminal using this command-line example with curl (make sure that you replace values of `STRUCTURED_PROJECT_ID` and `NUEXTRACT_API_KEY`):  ```bash NUEXTRACT_API_KEY=\"_your_api_key_here_\"; \\ STRUCTURED_PROJECT_ID=\"a24fd84a-44ab-4fd4-95a9-bebd46e4768b\"; \\ JOB_ID=$(curl \"https://nuextract.ai/api/structured-extraction/${STRUCTURED_PROJECT_ID}/jobs\" \\   -X POST \\   -H \"Authorization: Bearer ${NUEXTRACT_API_KEY}\" \\   -F \"file=@${FILE_NAME}\" | jq -r '.jobId')  curl \"https://nuextract.ai/api/structured-extraction/jobs/${JOB_ID}\" \\   -H \"Authorization: Bearer ${NUEXTRACT_API_KEY}\" ```  You can also use the [Python SDK](https://github.com/numindai/nuextract-platform-sdk#documentation), by replacing the `project_id`, `api_key` and request values in the following code:  ```python import asyncio from numind import NuMindAsync  client = NuMindAsync(api_key=api_key) requests = [{}]  async def main():     return [         await client.extract_structured_data(project_id, **request_kwargs)         for request_kwargs in requests     ]  responses = asyncio.run(main()) ```  ## Using the Platform via API  Everything you can do on the web platform can be done via API -  check the [user guide](https://www.notion.so/User-Guide-17c16b1df8c580d3a579ebfb24ddbea7?pvs=21) to learn about how the platform works.  This can be useful to create projects automatically, or to make your production more robust for example.  ### Main resources  - **Structured Extraction Project** - user project for structured extraction, identified by `structuredProjectId` - **Content Extraction Project** - user project for content extraction, identified by `contentProjectId` - **File** - uploaded file,  identified by `fileId`, stored up to two weeks if not tied to an **Example** - **Document** - internal representation of a document, identified by `documentId`, created from a File, stored up to two weeks if not tied to an Example - **Example** - document-extraction pair given to teach NuExtract, identified by `structuredExampleId`, created from a Document - **Job** - asynchronous extraction task, identified by `structuredExtractionJobId`  ### Most common API operations  #### Structured extraction  - Creating a **Structured Extraction Project** via `POST /api/structured-extraction` - Changing the template of a **Structured Extraction Project** via `PATCH /api/structured-extraction/{structuredProjectId}` - Changing settings of a **Structured Extraction Project** via `PATCH /api/structured-extraction/{structuredProjectId}/settings` - Uploading a file to a **File** via `POST /api/files` (up to 2 weeks storage) - Starting a structured extraction **Job** via `POST /api/structured-extraction/{structuredProjectId}/jobs` - Reading a structured extraction **Job** result via `GET /api/structured-extraction/jobs/{structuredExtractionJobId}` - Starting a localization **Job** from a completed structured extraction via `POST /api/localization/jobs/from-extraction/{sourceJobId}` - Starting a localization **Job** from a document and extraction JSON via `POST /api/localization/jobs/document/{documentId}` - Starting a localization **Job** from an uploaded file and extraction JSON via multipart `POST /api/localization/jobs` - Reading localization via `GET /api/localization/jobs/{localizationJobId}` (check progress with `GET /api/jobs/{localizationJobId}/status`) - Adding an **Example** to a **Structured Extraction Project** via `POST /api/structured-extraction/{structuredProjectId}/examples`  #### Content extraction  - Creating a **Content Extraction Project** via `POST /api/content-extraction` - Changing settings of a **Content Extraction Project** via `PATCH /api/content-extraction/{contentProjectId}/settings` - Uploading a file to a **File** via `POST /api/files` (up to 2 weeks storage) - Starting a content extraction **Job** via `POST /api/content-extraction/jobs` - Reading a content extraction **Job** result via `GET /api/content-extraction/jobs/{contentExtractionJobId}`  ## Testing with a temporary authorization  This documentation allows you to directly test the API. From the [platform API reference](https://nuextract.ai/doc), requests use your session automatically. Otherwise, click on \"Authorize\", then on \"Authorize\" under `oauth2Auth`, and sign in. You can then open an API endpoint, e.g. `POST /api/structured-extraction/{structuredProjectId}/jobs`, press “Try it out”, fill out the body, and press “Execute” to start a job.
+ NB: you can also interact with this API via the [Python SDK](https://github.com/numindai/nuextract-platform-sdk).  ## Extracting Information from Documents  Once your structured extraction project is ready, submit a document to the endpoint:  `https://nuextract.ai/api/structured-extraction/{structuredProjectId}/jobs`  To use it, you need:  - To create an API key in the [Account section](https://nuextract.ai/app/user?content=api) - To replace `{structuredProjectId}` by the project ID found in the API tab of the structured extraction project  This endpoint creates an asynchronous extraction job. Use the returned `jobId` to retrieve the result from:  `https://nuextract.ai/api/structured-extraction/jobs/{structuredExtractionJobId}`  You can test your extraction endpoint in your terminal using this command-line example with curl (make sure that you replace values of `STRUCTURED_PROJECT_ID` and `NUEXTRACT_API_KEY`):  ```bash NUEXTRACT_API_KEY=\"_your_api_key_here_\"; \\ STRUCTURED_PROJECT_ID=\"a24fd84a-44ab-4fd4-95a9-bebd46e4768b\"; \\ JOB_ID=$(curl \"https://nuextract.ai/api/structured-extraction/${STRUCTURED_PROJECT_ID}/jobs\" \\   -X POST \\   -H \"Authorization: Bearer ${NUEXTRACT_API_KEY}\" \\   -F \"file=@${FILE_NAME}\" | jq -r '.jobId')  curl \"https://nuextract.ai/api/structured-extraction/jobs/${JOB_ID}\" \\   -H \"Authorization: Bearer ${NUEXTRACT_API_KEY}\" ```  You can also use the [Python SDK](https://github.com/numindai/nuextract-platform-sdk#documentation), by replacing the `project_id`, `api_key` and request values in the following code:  ```python import asyncio from numind import NuMindAsync  client = NuMindAsync(api_key=api_key) requests = [{}]  async def main():     return [         await client.extract_structured_data(project_id, **request_kwargs)         for request_kwargs in requests     ]  responses = asyncio.run(main()) ```  ## Using the Platform via API  Everything you can do on the web platform can be done via API -  check the [user guide](https://www.notion.so/User-Guide-17c16b1df8c580d3a579ebfb24ddbea7?pvs=21) to learn about how the platform works.  This can be useful to create projects automatically, or to make your production more robust for example.  ### Main resources  - **Structured Extraction Project** - user project for structured extraction, identified by `structuredProjectId` - **Content Extraction Project** - user project for content extraction, identified by `contentProjectId` - **File** - uploaded file,  identified by `fileId`, stored up to two weeks if not tied to an **Example** - **Document** - internal representation of a document, identified by `documentId`, created from a File, stored up to two weeks if not tied to an Example - **Example** - document-extraction pair given to teach NuExtract, identified by `structuredExampleId`, created from a Document - **Job** - asynchronous extraction task, identified by `structuredExtractionJobId`  ### Most common API operations  #### Structured extraction  - Creating a **Structured Extraction Project** via `POST /api/structured-extraction` - Changing the template of a **Structured Extraction Project** via `PATCH /api/structured-extraction/{structuredProjectId}` - Changing settings of a **Structured Extraction Project** via `PATCH /api/structured-extraction/{structuredProjectId}/settings` - Uploading a file to a **File** via `POST /api/files` (up to 2 weeks storage) - Starting a structured extraction **Job** via `POST /api/structured-extraction/{structuredProjectId}/jobs` - Reading a structured extraction **Job** result via `GET /api/structured-extraction/jobs/{structuredExtractionJobId}` - Starting a localization **Job** from a completed structured extraction via `POST /api/localization/jobs/from-extraction/{sourceJobId}` - Starting a localization **Job** from a document and extraction JSON via `POST /api/localization/jobs/document/{documentId}` - Starting a localization **Job** from an uploaded file and extraction JSON via multipart `POST /api/localization/jobs` - Reading localization via `GET /api/localization/jobs/{localizationJobId}` (check progress with `GET /api/jobs/{localizationJobId}/status`) - Starting a confidence scoring **Job** from a completed structured extraction via `POST /api/confidence-scoring/jobs/from-extraction/{sourceJobId}` - Starting a confidence scoring **Job** from a document, template and extraction JSON via `POST /api/confidence-scoring/jobs/document/{documentId}` - Starting a confidence scoring **Job** from an uploaded file, template and extraction JSON via multipart `POST /api/confidence-scoring/jobs` - Reading confidence scores via `GET /api/confidence-scoring/jobs/{confidenceJobId}` (check progress with `GET /api/jobs/{confidenceJobId}/status`) - Adding an **Example** to a **Structured Extraction Project** via `POST /api/structured-extraction/{structuredProjectId}/examples`  #### Content extraction  - Creating a **Content Extraction Project** via `POST /api/content-extraction` - Changing settings of a **Content Extraction Project** via `PATCH /api/content-extraction/{contentProjectId}/settings` - Uploading a file to a **File** via `POST /api/files` (up to 2 weeks storage) - Starting a content extraction **Job** via `POST /api/content-extraction/jobs` - Reading a content extraction **Job** result via `GET /api/content-extraction/jobs/{contentExtractionJobId}`  ## Testing with a temporary authorization  This documentation allows you to directly test the API. From the [platform API reference](https://nuextract.ai/doc), requests use your session automatically. Otherwise, click on \"Authorize\", then on \"Authorize\" under `oauth2Auth`, and sign in. You can then open an API endpoint, e.g. `POST /api/structured-extraction/{structuredProjectId}/jobs`, press “Try it out”, fill out the body, and press “Execute” to start a job.
 
 The version of the OpenAPI document:
 Generated by OpenAPI Generator (https://openapi-generator.tech)
@@ -350,7 +350,7 @@ class StructuredDataExtractionApi:
         timeout: Annotated[
             Optional[StrictStr],
             Field(
-                description="Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h"
+                description="Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h"
             ),
         ] = None,
         low_priority: Annotated[
@@ -382,7 +382,7 @@ class StructuredDataExtractionApi:
         """
         post_api_structured_extraction_jobs
 
-          Submit a projectless structured extraction job.   This endpoint uses `multipart/form-data`. The multipart body must contain:   - `request`: a string field containing JSON. `Content-Type: application/json` is recommended, but plain string parts from Swagger UI are accepted.  - `document`: the target file to extract from  - `exampleFiles`: zero or more example files, in the same order as `request.examples`   The `request` JSON contains the schema, optional instructions, optional settings, and optional example outputs.  Example files themselves are not embedded in JSON; they are attached as `exampleFiles` multipart parts.  In the job result, each selected example's `exampleIndex` is its zero-based index in the submitted `examples` list. `exampleId` remains absent for projectless examples.  `settings.imageWidth` accepts `\"automatic\"`, `\"original\"`, or a positive integer width.  It applies only to original standalone images, including uploaded examples; converted document pages use DPI.  `settings.rasterizationDPI` accepts `\"automatic\"` or an integer from 1 to 600, such as `200`. Numeric strings such as `\"200\"` are also accepted.  #### Request JSON: ```json {   \"schema\": {     \"invoiceNumber\": \"string\",     \"invoiceDate\": \"date\",     \"vendor\": \"string\",     \"total\": \"number\"   },   \"instructions\": \"Extract the invoice fields exactly as written in the document.\",   \"settings\": {     \"temperature\": 0.2,     \"rasterizationDPI\": 200,     \"maxOutputTokens\": \"2048\",     \"maxExampleTokenNumber\": 12000,     \"maxExampleNumber\": \"3\",     \"minExampleSimilarity\": 0,     \"enableThinking\": false,     \"thinkingTokenBudget\": \"8000\",     \"loopDetection\": true,     \"randomSeed\": \"99\"   },   \"examples\": [     {       \"result\": {         \"invoiceNumber\": \"INV-001\",         \"invoiceDate\": \"2026-08-31\",         \"vendor\": \"ACME Corp\",         \"total\": 123.45       }     }   ] } ```   In this example, attach one `exampleFiles` part for the single item in `examples`.  If `examples` has two items, attach two `exampleFiles` parts, ordered the same way.  If `examples` is omitted or empty, do not attach `exampleFiles`.  #### cURL Example: ```bash curl -X POST \"$BASE_URL/structured-extraction/jobs\" \\   -H \"Authorization: Bearer $TOKEN\" \\   -F 'request=@request.json;type=application/json' \\   -F 'document=@invoice.pdf' \\   -F 'exampleFiles=@example-invoice.pdf' ```  #### Fields: `schema` is required and uses the same NuExtract schema format as structured projects.  `instructions` is optional. Omit it or use an empty string when no extra guidance is needed.  `settings` is optional. Supported keys are `temperature`, `topP`, `topK`, `rasterizationDPI`, `maxOutputTokens`, `maxExampleTokenNumber`, `maxExampleNumber`, `minExampleSimilarity`, `enableThinking`, `thinkingTokenBudget`, `loopDetection` and `randomSeed`. `randomSeed` must be a string containing a 64-bit integer or `random`. Omitted settings use the server defaults for structured extraction. `maxExampleNumber` defaults to `\"5\"`; use `\"0\"` for no examples, a positive integer string for a limit, or `\"Unlimited\"` for no count limit.  `examples` is optional. Each example must contain a `result` object that conforms to `schema`.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.  #### Error Responses: `400 Bad Request` - If the `request` field is not valid JSON, the schema is invalid, an example result does not conform to the schema, or the number of `examples` does not match the number of `exampleFiles` parts.
+          Submit a projectless structured extraction job.   This endpoint uses `multipart/form-data`. The multipart body must contain:   - `request`: a string field containing JSON. `Content-Type: application/json` is recommended, but plain string parts from Swagger UI are accepted.  - `document`: the target file to extract from  - `exampleFiles`: zero or more example files, in the same order as `request.examples`   The `request` JSON contains the schema, optional instructions, optional settings, and optional example outputs.  Example files themselves are not embedded in JSON; they are attached as `exampleFiles` multipart parts.  In the job result, each selected example's `exampleIndex` is its zero-based index in the submitted `examples` list. `exampleId` remains absent for projectless examples.  `settings.preferredModality` accepts `\"image\"`, `\"text\"`, or `\"image_and_text\"`.  It selects the document content sent to inference, falling back to available modalities if the preferred kind is absent.  `settings.imageWidth` accepts `\"automatic\"`, `\"original\"`, or a positive integer width.  It applies only to original standalone images, including uploaded examples; converted document pages use DPI.  `settings.rasterizationDPI` accepts `\"automatic\"` or an integer from 1 to 600, such as `200`. Numeric strings such as `\"200\"` are also accepted.  #### Request JSON: ```json {   \"schema\": {     \"invoiceNumber\": \"string\",     \"invoiceDate\": \"date\",     \"vendor\": \"string\",     \"total\": \"number\"   },   \"instructions\": \"Extract the invoice fields exactly as written in the document.\",   \"settings\": {     \"temperature\": 0.2,     \"rasterizationDPI\": 200,     \"maxOutputTokens\": \"2048\",     \"maxExampleTokenNumber\": 12000,     \"maxExampleNumber\": \"3\",     \"minExampleSimilarity\": 0,     \"enableThinking\": false,     \"thinkingTokenBudget\": \"8000\",     \"loopDetection\": true,     \"randomSeed\": \"99\"   },   \"examples\": [     {       \"result\": {         \"invoiceNumber\": \"INV-001\",         \"invoiceDate\": \"2026-08-31\",         \"vendor\": \"ACME Corp\",         \"total\": 123.45       }     }   ] } ```   In this example, attach one `exampleFiles` part for the single item in `examples`.  If `examples` has two items, attach two `exampleFiles` parts, ordered the same way.  If `examples` is omitted or empty, do not attach `exampleFiles`.  #### cURL Example: ```bash curl -X POST \"$BASE_URL/structured-extraction/jobs\" \\   -H \"Authorization: Bearer $TOKEN\" \\   -F 'request=@request.json;type=application/json' \\   -F 'document=@invoice.pdf' \\   -F 'exampleFiles=@example-invoice.pdf' ```  #### Fields: `schema` is required and uses the same NuExtract schema format as structured projects.  `instructions` is optional. Omit it or use an empty string when no extra guidance is needed.  `settings` is optional. Supported keys are `temperature`, `topP`, `topK`, `rasterizationDPI`, `maxOutputTokens`, `maxExampleTokenNumber`, `maxExampleNumber`, `minExampleSimilarity`, `enableThinking`, `thinkingTokenBudget`, `loopDetection` and `randomSeed`. `randomSeed` must be a string containing a 64-bit integer or `random`. Omitted settings use the server defaults for structured extraction. `maxExampleNumber` defaults to `\"5\"`; use `\"0\"` for no examples, a positive integer string for a limit, or `\"Unlimited\"` for no count limit.  `examples` is optional. Each example must contain a `result` object that conforms to `schema`.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.  #### Error Responses: `400 Bad Request` - If the `request` field is not valid JSON, the schema is invalid, an example result does not conform to the schema, or the number of `examples` does not match the number of `exampleFiles` parts.
 
         :param request: String field containing the JSON request manifest. Contains `schema`, optional `instructions`, optional `settings`, and optional `examples`. (required)
         :type request: str
@@ -390,7 +390,7 @@ class StructuredDataExtractionApi:
         :type document: bytes
         :param x_organization_id: Optional organization to use for this request.   No header means that the user personal account will be used.   This token is *only* used by the _frontend_ application and *will be ignored if used with the API*. When using the api, the organization used will be the one of the api key.
         :type x_organization_id: str
-        :param timeout: Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h
+        :param timeout: Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h
         :type timeout: str
         :param low_priority: Submit this job with lower scheduling priority in the job queue and inference engine.
         :type low_priority: bool
@@ -466,7 +466,7 @@ class StructuredDataExtractionApi:
         timeout: Annotated[
             Optional[StrictStr],
             Field(
-                description="Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h"
+                description="Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h"
             ),
         ] = None,
         low_priority: Annotated[
@@ -498,7 +498,7 @@ class StructuredDataExtractionApi:
         """
         post_api_structured_extraction_jobs
 
-          Submit a projectless structured extraction job.   This endpoint uses `multipart/form-data`. The multipart body must contain:   - `request`: a string field containing JSON. `Content-Type: application/json` is recommended, but plain string parts from Swagger UI are accepted.  - `document`: the target file to extract from  - `exampleFiles`: zero or more example files, in the same order as `request.examples`   The `request` JSON contains the schema, optional instructions, optional settings, and optional example outputs.  Example files themselves are not embedded in JSON; they are attached as `exampleFiles` multipart parts.  In the job result, each selected example's `exampleIndex` is its zero-based index in the submitted `examples` list. `exampleId` remains absent for projectless examples.  `settings.imageWidth` accepts `\"automatic\"`, `\"original\"`, or a positive integer width.  It applies only to original standalone images, including uploaded examples; converted document pages use DPI.  `settings.rasterizationDPI` accepts `\"automatic\"` or an integer from 1 to 600, such as `200`. Numeric strings such as `\"200\"` are also accepted.  #### Request JSON: ```json {   \"schema\": {     \"invoiceNumber\": \"string\",     \"invoiceDate\": \"date\",     \"vendor\": \"string\",     \"total\": \"number\"   },   \"instructions\": \"Extract the invoice fields exactly as written in the document.\",   \"settings\": {     \"temperature\": 0.2,     \"rasterizationDPI\": 200,     \"maxOutputTokens\": \"2048\",     \"maxExampleTokenNumber\": 12000,     \"maxExampleNumber\": \"3\",     \"minExampleSimilarity\": 0,     \"enableThinking\": false,     \"thinkingTokenBudget\": \"8000\",     \"loopDetection\": true,     \"randomSeed\": \"99\"   },   \"examples\": [     {       \"result\": {         \"invoiceNumber\": \"INV-001\",         \"invoiceDate\": \"2026-08-31\",         \"vendor\": \"ACME Corp\",         \"total\": 123.45       }     }   ] } ```   In this example, attach one `exampleFiles` part for the single item in `examples`.  If `examples` has two items, attach two `exampleFiles` parts, ordered the same way.  If `examples` is omitted or empty, do not attach `exampleFiles`.  #### cURL Example: ```bash curl -X POST \"$BASE_URL/structured-extraction/jobs\" \\   -H \"Authorization: Bearer $TOKEN\" \\   -F 'request=@request.json;type=application/json' \\   -F 'document=@invoice.pdf' \\   -F 'exampleFiles=@example-invoice.pdf' ```  #### Fields: `schema` is required and uses the same NuExtract schema format as structured projects.  `instructions` is optional. Omit it or use an empty string when no extra guidance is needed.  `settings` is optional. Supported keys are `temperature`, `topP`, `topK`, `rasterizationDPI`, `maxOutputTokens`, `maxExampleTokenNumber`, `maxExampleNumber`, `minExampleSimilarity`, `enableThinking`, `thinkingTokenBudget`, `loopDetection` and `randomSeed`. `randomSeed` must be a string containing a 64-bit integer or `random`. Omitted settings use the server defaults for structured extraction. `maxExampleNumber` defaults to `\"5\"`; use `\"0\"` for no examples, a positive integer string for a limit, or `\"Unlimited\"` for no count limit.  `examples` is optional. Each example must contain a `result` object that conforms to `schema`.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.  #### Error Responses: `400 Bad Request` - If the `request` field is not valid JSON, the schema is invalid, an example result does not conform to the schema, or the number of `examples` does not match the number of `exampleFiles` parts.
+          Submit a projectless structured extraction job.   This endpoint uses `multipart/form-data`. The multipart body must contain:   - `request`: a string field containing JSON. `Content-Type: application/json` is recommended, but plain string parts from Swagger UI are accepted.  - `document`: the target file to extract from  - `exampleFiles`: zero or more example files, in the same order as `request.examples`   The `request` JSON contains the schema, optional instructions, optional settings, and optional example outputs.  Example files themselves are not embedded in JSON; they are attached as `exampleFiles` multipart parts.  In the job result, each selected example's `exampleIndex` is its zero-based index in the submitted `examples` list. `exampleId` remains absent for projectless examples.  `settings.preferredModality` accepts `\"image\"`, `\"text\"`, or `\"image_and_text\"`.  It selects the document content sent to inference, falling back to available modalities if the preferred kind is absent.  `settings.imageWidth` accepts `\"automatic\"`, `\"original\"`, or a positive integer width.  It applies only to original standalone images, including uploaded examples; converted document pages use DPI.  `settings.rasterizationDPI` accepts `\"automatic\"` or an integer from 1 to 600, such as `200`. Numeric strings such as `\"200\"` are also accepted.  #### Request JSON: ```json {   \"schema\": {     \"invoiceNumber\": \"string\",     \"invoiceDate\": \"date\",     \"vendor\": \"string\",     \"total\": \"number\"   },   \"instructions\": \"Extract the invoice fields exactly as written in the document.\",   \"settings\": {     \"temperature\": 0.2,     \"rasterizationDPI\": 200,     \"maxOutputTokens\": \"2048\",     \"maxExampleTokenNumber\": 12000,     \"maxExampleNumber\": \"3\",     \"minExampleSimilarity\": 0,     \"enableThinking\": false,     \"thinkingTokenBudget\": \"8000\",     \"loopDetection\": true,     \"randomSeed\": \"99\"   },   \"examples\": [     {       \"result\": {         \"invoiceNumber\": \"INV-001\",         \"invoiceDate\": \"2026-08-31\",         \"vendor\": \"ACME Corp\",         \"total\": 123.45       }     }   ] } ```   In this example, attach one `exampleFiles` part for the single item in `examples`.  If `examples` has two items, attach two `exampleFiles` parts, ordered the same way.  If `examples` is omitted or empty, do not attach `exampleFiles`.  #### cURL Example: ```bash curl -X POST \"$BASE_URL/structured-extraction/jobs\" \\   -H \"Authorization: Bearer $TOKEN\" \\   -F 'request=@request.json;type=application/json' \\   -F 'document=@invoice.pdf' \\   -F 'exampleFiles=@example-invoice.pdf' ```  #### Fields: `schema` is required and uses the same NuExtract schema format as structured projects.  `instructions` is optional. Omit it or use an empty string when no extra guidance is needed.  `settings` is optional. Supported keys are `temperature`, `topP`, `topK`, `rasterizationDPI`, `maxOutputTokens`, `maxExampleTokenNumber`, `maxExampleNumber`, `minExampleSimilarity`, `enableThinking`, `thinkingTokenBudget`, `loopDetection` and `randomSeed`. `randomSeed` must be a string containing a 64-bit integer or `random`. Omitted settings use the server defaults for structured extraction. `maxExampleNumber` defaults to `\"5\"`; use `\"0\"` for no examples, a positive integer string for a limit, or `\"Unlimited\"` for no count limit.  `examples` is optional. Each example must contain a `result` object that conforms to `schema`.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.  #### Error Responses: `400 Bad Request` - If the `request` field is not valid JSON, the schema is invalid, an example result does not conform to the schema, or the number of `examples` does not match the number of `exampleFiles` parts.
 
         :param request: String field containing the JSON request manifest. Contains `schema`, optional `instructions`, optional `settings`, and optional `examples`. (required)
         :type request: str
@@ -506,7 +506,7 @@ class StructuredDataExtractionApi:
         :type document: bytes
         :param x_organization_id: Optional organization to use for this request.   No header means that the user personal account will be used.   This token is *only* used by the _frontend_ application and *will be ignored if used with the API*. When using the api, the organization used will be the one of the api key.
         :type x_organization_id: str
-        :param timeout: Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h
+        :param timeout: Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h
         :type timeout: str
         :param low_priority: Submit this job with lower scheduling priority in the job queue and inference engine.
         :type low_priority: bool
@@ -582,7 +582,7 @@ class StructuredDataExtractionApi:
         timeout: Annotated[
             Optional[StrictStr],
             Field(
-                description="Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h"
+                description="Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h"
             ),
         ] = None,
         low_priority: Annotated[
@@ -614,7 +614,7 @@ class StructuredDataExtractionApi:
         """
         post_api_structured_extraction_jobs
 
-          Submit a projectless structured extraction job.   This endpoint uses `multipart/form-data`. The multipart body must contain:   - `request`: a string field containing JSON. `Content-Type: application/json` is recommended, but plain string parts from Swagger UI are accepted.  - `document`: the target file to extract from  - `exampleFiles`: zero or more example files, in the same order as `request.examples`   The `request` JSON contains the schema, optional instructions, optional settings, and optional example outputs.  Example files themselves are not embedded in JSON; they are attached as `exampleFiles` multipart parts.  In the job result, each selected example's `exampleIndex` is its zero-based index in the submitted `examples` list. `exampleId` remains absent for projectless examples.  `settings.imageWidth` accepts `\"automatic\"`, `\"original\"`, or a positive integer width.  It applies only to original standalone images, including uploaded examples; converted document pages use DPI.  `settings.rasterizationDPI` accepts `\"automatic\"` or an integer from 1 to 600, such as `200`. Numeric strings such as `\"200\"` are also accepted.  #### Request JSON: ```json {   \"schema\": {     \"invoiceNumber\": \"string\",     \"invoiceDate\": \"date\",     \"vendor\": \"string\",     \"total\": \"number\"   },   \"instructions\": \"Extract the invoice fields exactly as written in the document.\",   \"settings\": {     \"temperature\": 0.2,     \"rasterizationDPI\": 200,     \"maxOutputTokens\": \"2048\",     \"maxExampleTokenNumber\": 12000,     \"maxExampleNumber\": \"3\",     \"minExampleSimilarity\": 0,     \"enableThinking\": false,     \"thinkingTokenBudget\": \"8000\",     \"loopDetection\": true,     \"randomSeed\": \"99\"   },   \"examples\": [     {       \"result\": {         \"invoiceNumber\": \"INV-001\",         \"invoiceDate\": \"2026-08-31\",         \"vendor\": \"ACME Corp\",         \"total\": 123.45       }     }   ] } ```   In this example, attach one `exampleFiles` part for the single item in `examples`.  If `examples` has two items, attach two `exampleFiles` parts, ordered the same way.  If `examples` is omitted or empty, do not attach `exampleFiles`.  #### cURL Example: ```bash curl -X POST \"$BASE_URL/structured-extraction/jobs\" \\   -H \"Authorization: Bearer $TOKEN\" \\   -F 'request=@request.json;type=application/json' \\   -F 'document=@invoice.pdf' \\   -F 'exampleFiles=@example-invoice.pdf' ```  #### Fields: `schema` is required and uses the same NuExtract schema format as structured projects.  `instructions` is optional. Omit it or use an empty string when no extra guidance is needed.  `settings` is optional. Supported keys are `temperature`, `topP`, `topK`, `rasterizationDPI`, `maxOutputTokens`, `maxExampleTokenNumber`, `maxExampleNumber`, `minExampleSimilarity`, `enableThinking`, `thinkingTokenBudget`, `loopDetection` and `randomSeed`. `randomSeed` must be a string containing a 64-bit integer or `random`. Omitted settings use the server defaults for structured extraction. `maxExampleNumber` defaults to `\"5\"`; use `\"0\"` for no examples, a positive integer string for a limit, or `\"Unlimited\"` for no count limit.  `examples` is optional. Each example must contain a `result` object that conforms to `schema`.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.  #### Error Responses: `400 Bad Request` - If the `request` field is not valid JSON, the schema is invalid, an example result does not conform to the schema, or the number of `examples` does not match the number of `exampleFiles` parts.
+          Submit a projectless structured extraction job.   This endpoint uses `multipart/form-data`. The multipart body must contain:   - `request`: a string field containing JSON. `Content-Type: application/json` is recommended, but plain string parts from Swagger UI are accepted.  - `document`: the target file to extract from  - `exampleFiles`: zero or more example files, in the same order as `request.examples`   The `request` JSON contains the schema, optional instructions, optional settings, and optional example outputs.  Example files themselves are not embedded in JSON; they are attached as `exampleFiles` multipart parts.  In the job result, each selected example's `exampleIndex` is its zero-based index in the submitted `examples` list. `exampleId` remains absent for projectless examples.  `settings.preferredModality` accepts `\"image\"`, `\"text\"`, or `\"image_and_text\"`.  It selects the document content sent to inference, falling back to available modalities if the preferred kind is absent.  `settings.imageWidth` accepts `\"automatic\"`, `\"original\"`, or a positive integer width.  It applies only to original standalone images, including uploaded examples; converted document pages use DPI.  `settings.rasterizationDPI` accepts `\"automatic\"` or an integer from 1 to 600, such as `200`. Numeric strings such as `\"200\"` are also accepted.  #### Request JSON: ```json {   \"schema\": {     \"invoiceNumber\": \"string\",     \"invoiceDate\": \"date\",     \"vendor\": \"string\",     \"total\": \"number\"   },   \"instructions\": \"Extract the invoice fields exactly as written in the document.\",   \"settings\": {     \"temperature\": 0.2,     \"rasterizationDPI\": 200,     \"maxOutputTokens\": \"2048\",     \"maxExampleTokenNumber\": 12000,     \"maxExampleNumber\": \"3\",     \"minExampleSimilarity\": 0,     \"enableThinking\": false,     \"thinkingTokenBudget\": \"8000\",     \"loopDetection\": true,     \"randomSeed\": \"99\"   },   \"examples\": [     {       \"result\": {         \"invoiceNumber\": \"INV-001\",         \"invoiceDate\": \"2026-08-31\",         \"vendor\": \"ACME Corp\",         \"total\": 123.45       }     }   ] } ```   In this example, attach one `exampleFiles` part for the single item in `examples`.  If `examples` has two items, attach two `exampleFiles` parts, ordered the same way.  If `examples` is omitted or empty, do not attach `exampleFiles`.  #### cURL Example: ```bash curl -X POST \"$BASE_URL/structured-extraction/jobs\" \\   -H \"Authorization: Bearer $TOKEN\" \\   -F 'request=@request.json;type=application/json' \\   -F 'document=@invoice.pdf' \\   -F 'exampleFiles=@example-invoice.pdf' ```  #### Fields: `schema` is required and uses the same NuExtract schema format as structured projects.  `instructions` is optional. Omit it or use an empty string when no extra guidance is needed.  `settings` is optional. Supported keys are `temperature`, `topP`, `topK`, `rasterizationDPI`, `maxOutputTokens`, `maxExampleTokenNumber`, `maxExampleNumber`, `minExampleSimilarity`, `enableThinking`, `thinkingTokenBudget`, `loopDetection` and `randomSeed`. `randomSeed` must be a string containing a 64-bit integer or `random`. Omitted settings use the server defaults for structured extraction. `maxExampleNumber` defaults to `\"5\"`; use `\"0\"` for no examples, a positive integer string for a limit, or `\"Unlimited\"` for no count limit.  `examples` is optional. Each example must contain a `result` object that conforms to `schema`.  #### Response:  Returns a JSON containing the job ID that can be used to retrieve the job status and results.  #### Error Responses: `400 Bad Request` - If the `request` field is not valid JSON, the schema is invalid, an example result does not conform to the schema, or the number of `examples` does not match the number of `exampleFiles` parts.
 
         :param request: String field containing the JSON request manifest. Contains `schema`, optional `instructions`, optional `settings`, and optional `examples`. (required)
         :type request: str
@@ -622,7 +622,7 @@ class StructuredDataExtractionApi:
         :type document: bytes
         :param x_organization_id: Optional organization to use for this request.   No header means that the user personal account will be used.   This token is *only* used by the _frontend_ application and *will be ignored if used with the API*. When using the api, the organization used will be the one of the api key.
         :type x_organization_id: str
-        :param timeout: Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h
+        :param timeout: Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h
         :type timeout: str
         :param low_priority: Submit this job with lower scheduling priority in the job queue and inference engine.
         :type low_priority: bool
@@ -807,6 +807,18 @@ class StructuredDataExtractionApi:
                 description="Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit."
             ),
         ] = None,
+        image_width: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed."
+            ),
+        ] = None,
+        preferred_modality: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent."
+            ),
+        ] = None,
         max_output_tokens: Annotated[
             Optional[StrictStr],
             Field(
@@ -855,16 +867,10 @@ class StructuredDataExtractionApi:
                 description="Inference seed setting. Use a string containing a 64-bit integer for a fixed seed, or `random` to generate one for each inference."
             ),
         ] = None,
-        image_width: Annotated[
-            Optional[StrictStr],
-            Field(
-                description="Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed."
-            ),
-        ] = None,
         timeout: Annotated[
             Optional[StrictStr],
             Field(
-                description="Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h"
+                description="Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h"
             ),
         ] = None,
         low_priority: Annotated[
@@ -904,6 +910,10 @@ class StructuredDataExtractionApi:
         :type top_p: float
         :param top_k: Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit.
         :type top_k: str
+        :param image_width: Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed.
+        :type image_width: str
+        :param preferred_modality: Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent.
+        :type preferred_modality: str
         :param max_output_tokens: Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled.
         :type max_output_tokens: str
         :param max_example_token_number: Maximum number of tokens allocated to smart examples. Must be between 0 and 130000, within the model's context window.
@@ -920,9 +930,7 @@ class StructuredDataExtractionApi:
         :type loop_detection: bool
         :param random_seed: Inference seed setting. Use a string containing a 64-bit integer for a fixed seed, or `random` to generate one for each inference.
         :type random_seed: str
-        :param image_width: Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed.
-        :type image_width: str
-        :param timeout: Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h
+        :param timeout: Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h
         :type timeout: str
         :param low_priority: Submit this job with lower scheduling priority in the job queue and inference engine.
         :type low_priority: bool
@@ -956,6 +964,8 @@ class StructuredDataExtractionApi:
                 temperature=temperature,
                 top_p=top_p,
                 top_k=top_k,
+                image_width=image_width,
+                preferred_modality=preferred_modality,
                 max_output_tokens=max_output_tokens,
                 max_example_token_number=max_example_token_number,
                 max_example_number=max_example_number,
@@ -964,7 +974,6 @@ class StructuredDataExtractionApi:
                 thinking_token_budget=thinking_token_budget,
                 loop_detection=loop_detection,
                 random_seed=random_seed,
-                image_width=image_width,
                 timeout=timeout,
                 low_priority=low_priority,
                 _request_auth=_request_auth,
@@ -1036,6 +1045,18 @@ class StructuredDataExtractionApi:
                 description="Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit."
             ),
         ] = None,
+        image_width: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed."
+            ),
+        ] = None,
+        preferred_modality: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent."
+            ),
+        ] = None,
         max_output_tokens: Annotated[
             Optional[StrictStr],
             Field(
@@ -1084,16 +1105,10 @@ class StructuredDataExtractionApi:
                 description="Inference seed setting. Use a string containing a 64-bit integer for a fixed seed, or `random` to generate one for each inference."
             ),
         ] = None,
-        image_width: Annotated[
-            Optional[StrictStr],
-            Field(
-                description="Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed."
-            ),
-        ] = None,
         timeout: Annotated[
             Optional[StrictStr],
             Field(
-                description="Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h"
+                description="Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h"
             ),
         ] = None,
         low_priority: Annotated[
@@ -1133,6 +1148,10 @@ class StructuredDataExtractionApi:
         :type top_p: float
         :param top_k: Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit.
         :type top_k: str
+        :param image_width: Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed.
+        :type image_width: str
+        :param preferred_modality: Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent.
+        :type preferred_modality: str
         :param max_output_tokens: Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled.
         :type max_output_tokens: str
         :param max_example_token_number: Maximum number of tokens allocated to smart examples. Must be between 0 and 130000, within the model's context window.
@@ -1149,9 +1168,7 @@ class StructuredDataExtractionApi:
         :type loop_detection: bool
         :param random_seed: Inference seed setting. Use a string containing a 64-bit integer for a fixed seed, or `random` to generate one for each inference.
         :type random_seed: str
-        :param image_width: Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed.
-        :type image_width: str
-        :param timeout: Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h
+        :param timeout: Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h
         :type timeout: str
         :param low_priority: Submit this job with lower scheduling priority in the job queue and inference engine.
         :type low_priority: bool
@@ -1185,6 +1202,8 @@ class StructuredDataExtractionApi:
                 temperature=temperature,
                 top_p=top_p,
                 top_k=top_k,
+                image_width=image_width,
+                preferred_modality=preferred_modality,
                 max_output_tokens=max_output_tokens,
                 max_example_token_number=max_example_token_number,
                 max_example_number=max_example_number,
@@ -1193,7 +1212,6 @@ class StructuredDataExtractionApi:
                 thinking_token_budget=thinking_token_budget,
                 loop_detection=loop_detection,
                 random_seed=random_seed,
-                image_width=image_width,
                 timeout=timeout,
                 low_priority=low_priority,
                 _request_auth=_request_auth,
@@ -1265,6 +1283,18 @@ class StructuredDataExtractionApi:
                 description="Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit."
             ),
         ] = None,
+        image_width: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed."
+            ),
+        ] = None,
+        preferred_modality: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent."
+            ),
+        ] = None,
         max_output_tokens: Annotated[
             Optional[StrictStr],
             Field(
@@ -1313,16 +1343,10 @@ class StructuredDataExtractionApi:
                 description="Inference seed setting. Use a string containing a 64-bit integer for a fixed seed, or `random` to generate one for each inference."
             ),
         ] = None,
-        image_width: Annotated[
-            Optional[StrictStr],
-            Field(
-                description="Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed."
-            ),
-        ] = None,
         timeout: Annotated[
             Optional[StrictStr],
             Field(
-                description="Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h"
+                description="Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h"
             ),
         ] = None,
         low_priority: Annotated[
@@ -1362,6 +1386,10 @@ class StructuredDataExtractionApi:
         :type top_p: float
         :param top_k: Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit.
         :type top_k: str
+        :param image_width: Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed.
+        :type image_width: str
+        :param preferred_modality: Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent.
+        :type preferred_modality: str
         :param max_output_tokens: Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled.
         :type max_output_tokens: str
         :param max_example_token_number: Maximum number of tokens allocated to smart examples. Must be between 0 and 130000, within the model's context window.
@@ -1378,9 +1406,7 @@ class StructuredDataExtractionApi:
         :type loop_detection: bool
         :param random_seed: Inference seed setting. Use a string containing a 64-bit integer for a fixed seed, or `random` to generate one for each inference.
         :type random_seed: str
-        :param image_width: Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed.
-        :type image_width: str
-        :param timeout: Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h
+        :param timeout: Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h
         :type timeout: str
         :param low_priority: Submit this job with lower scheduling priority in the job queue and inference engine.
         :type low_priority: bool
@@ -1414,6 +1440,8 @@ class StructuredDataExtractionApi:
                 temperature=temperature,
                 top_p=top_p,
                 top_k=top_k,
+                image_width=image_width,
+                preferred_modality=preferred_modality,
                 max_output_tokens=max_output_tokens,
                 max_example_token_number=max_example_token_number,
                 max_example_number=max_example_number,
@@ -1422,7 +1450,6 @@ class StructuredDataExtractionApi:
                 thinking_token_budget=thinking_token_budget,
                 loop_detection=loop_detection,
                 random_seed=random_seed,
-                image_width=image_width,
                 timeout=timeout,
                 low_priority=low_priority,
                 _request_auth=_request_auth,
@@ -1451,6 +1478,8 @@ class StructuredDataExtractionApi:
         temperature,
         top_p,
         top_k,
+        image_width,
+        preferred_modality,
         max_output_tokens,
         max_example_token_number,
         max_example_number,
@@ -1459,7 +1488,6 @@ class StructuredDataExtractionApi:
         thinking_token_budget,
         loop_detection,
         random_seed,
-        image_width,
         timeout,
         low_priority,
         _request_auth,
@@ -1497,6 +1525,12 @@ class StructuredDataExtractionApi:
         if top_k is not None:
             _query_params.append(("topK", top_k))
 
+        if image_width is not None:
+            _query_params.append(("imageWidth", image_width))
+
+        if preferred_modality is not None:
+            _query_params.append(("preferredModality", preferred_modality))
+
         if max_output_tokens is not None:
             _query_params.append(("maxOutputTokens", max_output_tokens))
 
@@ -1520,9 +1554,6 @@ class StructuredDataExtractionApi:
 
         if random_seed is not None:
             _query_params.append(("randomSeed", random_seed))
-
-        if image_width is not None:
-            _query_params.append(("imageWidth", image_width))
 
         if timeout is not None:
             _query_params.append(("timeout", timeout))
@@ -1626,6 +1657,18 @@ class StructuredDataExtractionApi:
                 description="Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit."
             ),
         ] = None,
+        image_width: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed."
+            ),
+        ] = None,
+        preferred_modality: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent."
+            ),
+        ] = None,
         max_output_tokens: Annotated[
             Optional[StrictStr],
             Field(
@@ -1674,16 +1717,10 @@ class StructuredDataExtractionApi:
                 description="Inference seed setting. Use a string containing a 64-bit integer for a fixed seed, or `random` to generate one for each inference."
             ),
         ] = None,
-        image_width: Annotated[
-            Optional[StrictStr],
-            Field(
-                description="Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed."
-            ),
-        ] = None,
         timeout: Annotated[
             Optional[StrictStr],
             Field(
-                description="Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h"
+                description="Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h"
             ),
         ] = None,
         low_priority: Annotated[
@@ -1721,6 +1758,10 @@ class StructuredDataExtractionApi:
         :type top_p: float
         :param top_k: Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit.
         :type top_k: str
+        :param image_width: Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed.
+        :type image_width: str
+        :param preferred_modality: Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent.
+        :type preferred_modality: str
         :param max_output_tokens: Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled.
         :type max_output_tokens: str
         :param max_example_token_number: Maximum number of tokens allocated to smart examples. Must be between 0 and 130000, within the model's context window.
@@ -1737,9 +1778,7 @@ class StructuredDataExtractionApi:
         :type loop_detection: bool
         :param random_seed: Inference seed setting. Use a string containing a 64-bit integer for a fixed seed, or `random` to generate one for each inference.
         :type random_seed: str
-        :param image_width: Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed.
-        :type image_width: str
-        :param timeout: Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h
+        :param timeout: Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h
         :type timeout: str
         :param low_priority: Submit this job with lower scheduling priority in the job queue and inference engine.
         :type low_priority: bool
@@ -1771,6 +1810,8 @@ class StructuredDataExtractionApi:
             temperature=temperature,
             top_p=top_p,
             top_k=top_k,
+            image_width=image_width,
+            preferred_modality=preferred_modality,
             max_output_tokens=max_output_tokens,
             max_example_token_number=max_example_token_number,
             max_example_number=max_example_number,
@@ -1779,7 +1820,6 @@ class StructuredDataExtractionApi:
             thinking_token_budget=thinking_token_budget,
             loop_detection=loop_detection,
             random_seed=random_seed,
-            image_width=image_width,
             timeout=timeout,
             low_priority=low_priority,
             _request_auth=_request_auth,
@@ -1844,6 +1884,18 @@ class StructuredDataExtractionApi:
                 description="Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit."
             ),
         ] = None,
+        image_width: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed."
+            ),
+        ] = None,
+        preferred_modality: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent."
+            ),
+        ] = None,
         max_output_tokens: Annotated[
             Optional[StrictStr],
             Field(
@@ -1892,16 +1944,10 @@ class StructuredDataExtractionApi:
                 description="Inference seed setting. Use a string containing a 64-bit integer for a fixed seed, or `random` to generate one for each inference."
             ),
         ] = None,
-        image_width: Annotated[
-            Optional[StrictStr],
-            Field(
-                description="Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed."
-            ),
-        ] = None,
         timeout: Annotated[
             Optional[StrictStr],
             Field(
-                description="Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h"
+                description="Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h"
             ),
         ] = None,
         low_priority: Annotated[
@@ -1939,6 +1985,10 @@ class StructuredDataExtractionApi:
         :type top_p: float
         :param top_k: Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit.
         :type top_k: str
+        :param image_width: Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed.
+        :type image_width: str
+        :param preferred_modality: Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent.
+        :type preferred_modality: str
         :param max_output_tokens: Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled.
         :type max_output_tokens: str
         :param max_example_token_number: Maximum number of tokens allocated to smart examples. Must be between 0 and 130000, within the model's context window.
@@ -1955,9 +2005,7 @@ class StructuredDataExtractionApi:
         :type loop_detection: bool
         :param random_seed: Inference seed setting. Use a string containing a 64-bit integer for a fixed seed, or `random` to generate one for each inference.
         :type random_seed: str
-        :param image_width: Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed.
-        :type image_width: str
-        :param timeout: Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h
+        :param timeout: Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h
         :type timeout: str
         :param low_priority: Submit this job with lower scheduling priority in the job queue and inference engine.
         :type low_priority: bool
@@ -1989,6 +2037,8 @@ class StructuredDataExtractionApi:
             temperature=temperature,
             top_p=top_p,
             top_k=top_k,
+            image_width=image_width,
+            preferred_modality=preferred_modality,
             max_output_tokens=max_output_tokens,
             max_example_token_number=max_example_token_number,
             max_example_number=max_example_number,
@@ -1997,7 +2047,6 @@ class StructuredDataExtractionApi:
             thinking_token_budget=thinking_token_budget,
             loop_detection=loop_detection,
             random_seed=random_seed,
-            image_width=image_width,
             timeout=timeout,
             low_priority=low_priority,
             _request_auth=_request_auth,
@@ -2062,6 +2111,18 @@ class StructuredDataExtractionApi:
                 description="Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit."
             ),
         ] = None,
+        image_width: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed."
+            ),
+        ] = None,
+        preferred_modality: Annotated[
+            Optional[StrictStr],
+            Field(
+                description="Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent."
+            ),
+        ] = None,
         max_output_tokens: Annotated[
             Optional[StrictStr],
             Field(
@@ -2110,16 +2171,10 @@ class StructuredDataExtractionApi:
                 description="Inference seed setting. Use a string containing a 64-bit integer for a fixed seed, or `random` to generate one for each inference."
             ),
         ] = None,
-        image_width: Annotated[
-            Optional[StrictStr],
-            Field(
-                description="Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed."
-            ),
-        ] = None,
         timeout: Annotated[
             Optional[StrictStr],
             Field(
-                description="Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h"
+                description="Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h"
             ),
         ] = None,
         low_priority: Annotated[
@@ -2157,6 +2212,10 @@ class StructuredDataExtractionApi:
         :type top_p: float
         :param top_k: Maximum number of candidate tokens, from 10 to 500 inclusive. Use 'disabled' to remove the limit.
         :type top_k: str
+        :param image_width: Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed.
+        :type image_width: str
+        :param preferred_modality: Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent.
+        :type preferred_modality: str
         :param max_output_tokens: Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled.
         :type max_output_tokens: str
         :param max_example_token_number: Maximum number of tokens allocated to smart examples. Must be between 0 and 130000, within the model's context window.
@@ -2173,9 +2232,7 @@ class StructuredDataExtractionApi:
         :type loop_detection: bool
         :param random_seed: Inference seed setting. Use a string containing a 64-bit integer for a fixed seed, or `random` to generate one for each inference.
         :type random_seed: str
-        :param image_width: Original standalone images only (not PDF/TIFF or converted pages). Use automatic for a 1920 px short side, original to preserve the upload, or a positive integer for the upright image width in pixels. Aspect ratio is preserved; upscaling is allowed.
-        :type image_width: str
-        :param timeout: Execution timeout for the async inference job. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h
+        :param timeout: Execution timeout for the async inference job, counted from its submission, time waiting in the queue included. If omitted, the server default of 60m is used.   If provided below the server-configured minimum (5m by default), the effective timeout is clamped to that minimum.   Format examples: 1000ms, 10s, 1m, 1h
         :type timeout: str
         :param low_priority: Submit this job with lower scheduling priority in the job queue and inference engine.
         :type low_priority: bool
@@ -2207,6 +2264,8 @@ class StructuredDataExtractionApi:
             temperature=temperature,
             top_p=top_p,
             top_k=top_k,
+            image_width=image_width,
+            preferred_modality=preferred_modality,
             max_output_tokens=max_output_tokens,
             max_example_token_number=max_example_token_number,
             max_example_number=max_example_number,
@@ -2215,7 +2274,6 @@ class StructuredDataExtractionApi:
             thinking_token_budget=thinking_token_budget,
             loop_detection=loop_detection,
             random_seed=random_seed,
-            image_width=image_width,
             timeout=timeout,
             low_priority=low_priority,
             _request_auth=_request_auth,
@@ -2242,6 +2300,8 @@ class StructuredDataExtractionApi:
         temperature,
         top_p,
         top_k,
+        image_width,
+        preferred_modality,
         max_output_tokens,
         max_example_token_number,
         max_example_number,
@@ -2250,7 +2310,6 @@ class StructuredDataExtractionApi:
         thinking_token_budget,
         loop_detection,
         random_seed,
-        image_width,
         timeout,
         low_priority,
         _request_auth,
@@ -2285,6 +2344,12 @@ class StructuredDataExtractionApi:
         if top_k is not None:
             _query_params.append(("topK", top_k))
 
+        if image_width is not None:
+            _query_params.append(("imageWidth", image_width))
+
+        if preferred_modality is not None:
+            _query_params.append(("preferredModality", preferred_modality))
+
         if max_output_tokens is not None:
             _query_params.append(("maxOutputTokens", max_output_tokens))
 
@@ -2308,9 +2373,6 @@ class StructuredDataExtractionApi:
 
         if random_seed is not None:
             _query_params.append(("randomSeed", random_seed))
-
-        if image_width is not None:
-            _query_params.append(("imageWidth", image_width))
 
         if timeout is not None:
             _query_params.append(("timeout", timeout))

@@ -282,6 +282,10 @@ Everything you can do on the web platform can be done via API -
 - Starting a localization **Job** from a document and extraction JSON via `POST /api/localization/jobs/document/{documentId}`
 - Starting a localization **Job** from an uploaded file and extraction JSON via multipart `POST /api/localization/jobs`
 - Reading localization via `GET /api/localization/jobs/{localizationJobId}` (check progress with `GET /api/jobs/{localizationJobId}/status`)
+- Starting a confidence scoring **Job** from a completed structured extraction via `POST /api/confidence-scoring/jobs/from-extraction/{sourceJobId}`
+- Starting a confidence scoring **Job** from a document, template and extraction JSON via `POST /api/confidence-scoring/jobs/document/{documentId}`
+- Starting a confidence scoring **Job** from an uploaded file, template and extraction JSON via multipart `POST /api/confidence-scoring/jobs`
+- Reading confidence scores via `GET /api/confidence-scoring/jobs/{confidenceJobId}` (check progress with `GET /api/jobs/{confidenceJobId}/status`)
 - Adding an **Example** to a **Structured Extraction Project** via `POST /api/structured-extraction/{structuredProjectId}/examples`
 
 ##### Content extraction
@@ -305,6 +309,8 @@ All URIs are relative to *https://nuextract.ai*
 
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
+*ConfidenceScoringApi* | [**get_api_confidence_scoring_jobs_confidencejobid**](docs/ConfidenceScoringApi.md#get_api_confidence_scoring_jobs_confidencejobid) | **GET** /api/confidence-scoring/jobs/{confidenceJobId} | 
+*ConfidenceScoringApi* | [**post_api_confidence_scoring_jobs**](docs/ConfidenceScoringApi.md#post_api_confidence_scoring_jobs) | **POST** /api/confidence-scoring/jobs | 
 *ContentExtractionApi* | [**get_api_content_extraction_jobs_contentextractionjobid**](docs/ContentExtractionApi.md#get_api_content_extraction_jobs_contentextractionjobid) | **GET** /api/content-extraction/jobs/{contentExtractionJobId} | 
 *ContentExtractionApi* | [**post_api_content_extraction_jobs**](docs/ContentExtractionApi.md#post_api_content_extraction_jobs) | **POST** /api/content-extraction/jobs | 
 *ContentExtractionProjectManagementApi* | [**delete_api_content_extraction_contentprojectid**](docs/ContentExtractionProjectManagementApi.md#delete_api_content_extraction_contentprojectid) | **DELETE** /api/content-extraction/{contentProjectId} | 
@@ -326,6 +332,8 @@ Class | Method | HTTP request | Description
 *FilesApi* | [**get_api_files_fileid_content**](docs/FilesApi.md#get_api_files_fileid_content) | **GET** /api/files/{fileId}/content | 
 *FilesApi* | [**post_api_files**](docs/FilesApi.md#post_api_files) | **POST** /api/files | 
 *FilesApi* | [**post_api_files_fileid_convert_to_document**](docs/FilesApi.md#post_api_files_fileid_convert_to_document) | **POST** /api/files/{fileId}/convert-to-document | 
+*InferenceApi* | [**post_api_confidence_scoring_jobs_document_documentid**](docs/InferenceApi.md#post_api_confidence_scoring_jobs_document_documentid) | **POST** /api/confidence-scoring/jobs/document/{documentId} | 
+*InferenceApi* | [**post_api_confidence_scoring_jobs_from_extraction_sourcejobid**](docs/InferenceApi.md#post_api_confidence_scoring_jobs_from_extraction_sourcejobid) | **POST** /api/confidence-scoring/jobs/from-extraction/{sourceJobId} | 
 *InferenceApi* | [**post_api_content_extraction_contentprojectid_jobs_document_documentid**](docs/InferenceApi.md#post_api_content_extraction_contentprojectid_jobs_document_documentid) | **POST** /api/content-extraction/{contentProjectId}/jobs/document/{documentId} | 
 *InferenceApi* | [**post_api_localization_jobs_document_documentid**](docs/InferenceApi.md#post_api_localization_jobs_document_documentid) | **POST** /api/localization/jobs/document/{documentId} | 
 *InferenceApi* | [**post_api_localization_jobs_from_extraction_sourcejobid**](docs/InferenceApi.md#post_api_localization_jobs_from_extraction_sourcejobid) | **POST** /api/localization/jobs/from-extraction/{sourceJobId} | 
@@ -373,6 +381,10 @@ Class | Method | HTTP request | Description
 ### Documentation For Models
 
  - [BoundingBox](docs/BoundingBox.md)
+ - [ConfidenceExample](docs/ConfidenceExample.md)
+ - [ConfidenceParameters](docs/ConfidenceParameters.md)
+ - [ConfidenceResponse](docs/ConfidenceResponse.md)
+ - [ConfidenceSettings](docs/ConfidenceSettings.md)
  - [Content](docs/Content.md)
  - [ContentExtractionResponse](docs/ContentExtractionResponse.md)
  - [ContentProjectResponse](docs/ContentProjectResponse.md)
@@ -389,6 +401,7 @@ Class | Method | HTTP request | Description
  - [DocumentInfo](docs/DocumentInfo.md)
  - [DocumentResponse](docs/DocumentResponse.md)
  - [Error](docs/Error.md)
+ - [FileConfidenceParameters](docs/FileConfidenceParameters.md)
  - [FileResponse](docs/FileResponse.md)
  - [HealthResponse](docs/HealthResponse.md)
  - [ImageInfo](docs/ImageInfo.md)

@@ -1,6 +1,7 @@
 # flake8: noqa
 
 # import apis into api package
+from numind.openapi_client_async.api.confidence_scoring_api import ConfidenceScoringApi
 from numind.openapi_client_async.api.content_extraction_api import ContentExtractionApi
 from numind.openapi_client_async.api.content_extraction_project_management_api import (
     ContentExtractionProjectManagementApi,

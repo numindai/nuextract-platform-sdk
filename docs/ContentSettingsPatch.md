@@ -9,12 +9,13 @@ Name | Type | Description | Notes
 **top_p** | **float** | Cumulative probability threshold for token sampling, from 0.5 to 1 inclusive. | [optional] 
 **top_k** | [**ContentProjectSettingsResponseTopK**](ContentProjectSettingsResponseTopK.md) |  | [optional] 
 **rasterization_dpi** | [**ContentProjectSettingsResponseRasterizationDPI**](ContentProjectSettingsResponseRasterizationDPI.md) |  | [optional] 
+**image_width** | [**ContentProjectSettingsResponseImageWidth**](ContentProjectSettingsResponseImageWidth.md) |  | [optional] 
+**preferred_modality** | **str** | Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent. | [optional] 
 **max_output_tokens** | **str** | Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled. | [optional] 
 **enable_thinking** | **bool** | Enable thinking/reasoning. | [optional] 
 **thinking_token_budget** | **str** | Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled. | [optional] 
 **loop_detection** | **bool** | Stop the generation when the model repeats itself. | [optional] 
 **random_seed** | **str** | Inference seed setting. Use a string containing a 64-bit integer for a fixed seed, or &#x60;random&#x60; to generate one for each inference. | [optional] 
-**image_width** | [**ContentProjectSettingsResponseImageWidth**](ContentProjectSettingsResponseImageWidth.md) |  | [optional] 
 
 ## Example
 

@@ -1,6 +1,12 @@
 # NuMind SDK
 
-Python SDK to interact with NuMind's models API: [**NuExtract**](https://nuextract.ai) and [**NuMarkdown**](https://huggingface.co/numind/NuMarkdown-8B-Thinking).
+Python SDK to interact with NuMind's [**NuExtract**](https://nuextract.ai) model.
+NuExtract performs these four tasks:
+
+- **structured extraction**: extraction structured information from documents, formatted into parsable JSONs.
+- **information localization**: retrieve the bounding boxes of extracted structured information.
+- **confidence scoring**: predicting confidence scores for each extracted structured information.
+- **content extraction**: converting documents into unstructured Markdown format (with HTML tables) for RAG applications.
 
 ## Installation
 

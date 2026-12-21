@@ -6,6 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **preferred_modality** | **str** | Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent. | [optional] 
+**confidence_recalibration_temperature** | **float** | Must be greater than 0 and at most 10. The default (1.0) leaves scores unchanged. Lower values move scores toward 0.5 and higher values push them toward 0 or 1. | [optional] 
 
 ## Example
 

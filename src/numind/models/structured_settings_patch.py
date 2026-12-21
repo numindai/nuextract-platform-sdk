@@ -114,6 +114,16 @@ class StructuredSettingsPatch(BaseModel):
         description="Inference seed setting. Use a string containing a 64-bit integer for a fixed seed, or `random` to generate one for each inference.",
         alias="randomSeed",
     )
+    confidence_recalibration_temperature: Optional[
+        Union[
+            Annotated[float, Field(le=10.0, strict=True, gt=0.0)],
+            Annotated[int, Field(le=10, strict=True, gt=0)],
+        ]
+    ] = Field(
+        default=None,
+        description="Must be greater than 0 and at most 10. The default (1.0) leaves scores unchanged. Lower values move scores toward 0.5 and higher values push them toward 0 or 1.",
+        alias="confidenceRecalibrationTemperature",
+    )
     __properties: ClassVar[List[str]] = [
         "temperature",
         "topP",
@@ -129,6 +139,7 @@ class StructuredSettingsPatch(BaseModel):
         "thinkingTokenBudget",
         "loopDetection",
         "randomSeed",
+        "confidenceRecalibrationTemperature",
     ]
 
     model_config = ConfigDict(
@@ -215,6 +226,9 @@ class StructuredSettingsPatch(BaseModel):
                 "thinkingTokenBudget": obj.get("thinkingTokenBudget"),
                 "loopDetection": obj.get("loopDetection"),
                 "randomSeed": obj.get("randomSeed"),
+                "confidenceRecalibrationTemperature": obj.get(
+                    "confidenceRecalibrationTemperature"
+                ),
             }
         )
         return _obj

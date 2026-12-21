@@ -25,7 +25,7 @@ from numind.models.confidence_settings import ConfidenceSettings
 
 class FileConfidenceParameters(BaseModel):
     """
-    JSON part containing template, extraction, instructions, optional modality settings and example results.
+    JSON part containing template, extraction, instructions, optional modality and recalibration settings, and example results.
     """  # noqa: E501
 
     template: Dict[str, Any]

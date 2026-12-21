@@ -35,7 +35,8 @@ class TestConfidenceSettings(unittest.TestCase):
         model = ConfidenceSettings()
         if include_optional:
             return ConfidenceSettings(
-                preferred_modality = ''
+                preferred_modality = '',
+                confidence_recalibration_temperature = 0.0
             )
         else:
             return ConfidenceSettings(

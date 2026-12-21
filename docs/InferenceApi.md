@@ -20,6 +20,7 @@ Start confidence inference from an existing document and explicit inputs.
 Supply `template`, a non-empty `extraction` object, optional `instructions` (default empty),
 optional `examples` containing `{ "documentId": "doc_...", "result": { "total": "120 €" } }`,
 and optional `settings.preferredModality` (`"image"`, `"text"`, or `"image_and_text"`; default `"image"`).
+Optional `settings.confidenceRecalibrationTemperature` adjusts each score before aggregation (`0 < t <= 10`, default 1).
 All documents must belong to the active scope.
 Example order is preserved; no example selection is performed.
 Returns a job ID immediately. Poll `GET /api/jobs/{jobId}/status`, then read
@@ -131,6 +132,8 @@ Name | Type | Description  | Notes
 
 Start confidence inference from a completed structured extraction job, with or without a project.
 Uses the recorded template, instructions, extraction, preferred modality and selected example references.
+The confidence job uses the project's current `confidenceRecalibrationTemperature` at submission.
+For a projectless extraction it uses the value saved with the extraction.
 Project examples are read by their recorded IDs; projectless examples use their recorded input indices.
 Missing examples are skipped in selected order, without replacements. Project example contents are read
 as they currently exist, including their document and expected result.

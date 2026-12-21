@@ -10,7 +10,7 @@ Name | Type | Description | Notes
 **input_tokens** | **int** |  | 
 **total_tokens** | **int** |  | 
 **logprobs** | **float** | Sum of the original confidence marker log probabilities. | 
-**output_prob** | **float** | Geometric mean of the original confidence marker probabilities. | 
+**output_prob** | **float** | Geometric mean of the recalibrated leaf scores, including list completeness scores. | 
 **finish_reason** | **str** |  | 
 **model** | **str** |  | 
 

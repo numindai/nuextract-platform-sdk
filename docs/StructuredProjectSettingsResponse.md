@@ -20,6 +20,7 @@ Name | Type | Description | Notes
 **thinking_token_budget** | **str** | Maximum number of tokens for the corresponding budget (output or thinking). Given as a string: a strictly positive integer string, or Unlimited for no limit; zero is invalid. The thinking budget is only used when thinking is enabled. | 
 **loop_detection** | **bool** | Stop the generation when the model repeats itself. | 
 **random_seed** | **str** | Inference seed setting. Use a string containing a 64-bit integer for a fixed seed, or &#x60;random&#x60; to generate one for each inference. | 
+**confidence_recalibration_temperature** | **float** | Must be greater than 0 and at most 10. The default (1.0) leaves scores unchanged. Lower values move scores toward 0.5 and higher values push them toward 0 or 1. | 
 
 ## Example
 

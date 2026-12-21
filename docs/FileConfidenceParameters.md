@@ -1,6 +1,6 @@
 # FileConfidenceParameters
 
-JSON part containing template, extraction, instructions, optional modality settings and example results.
+JSON part containing template, extraction, instructions, optional modality and recalibration settings, and example results.
 
 ## Properties
 

@@ -60,7 +60,8 @@ class TestStructuredProjectResponse(unittest.TestCase):
                     enable_thinking = True, 
                     thinking_token_budget = '', 
                     loop_detection = True, 
-                    random_seed = '', )
+                    random_seed = '', 
+                    confidence_recalibration_temperature = 0.0, )
             )
         else:
             return StructuredProjectResponse(
@@ -88,7 +89,8 @@ class TestStructuredProjectResponse(unittest.TestCase):
                     enable_thinking = True, 
                     thinking_token_budget = '', 
                     loop_detection = True, 
-                    random_seed = '', ),
+                    random_seed = '', 
+                    confidence_recalibration_temperature = 0.0, ),
         )
         """
 

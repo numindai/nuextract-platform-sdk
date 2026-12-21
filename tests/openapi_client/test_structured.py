@@ -61,7 +61,8 @@ class TestStructured(unittest.TestCase):
                         enable_thinking = True, 
                         thinking_token_budget = '', 
                         loop_detection = True, 
-                        random_seed = '', ), ),
+                        random_seed = '', 
+                        confidence_recalibration_temperature = 0.0, ), ),
                 type = 'structured'
             )
         else:
@@ -92,7 +93,8 @@ class TestStructured(unittest.TestCase):
                         enable_thinking = True, 
                         thinking_token_budget = '', 
                         loop_detection = True, 
-                        random_seed = '', ), ),
+                        random_seed = '', 
+                        confidence_recalibration_temperature = 0.0, ), ),
                 type = 'structured',
         )
         """

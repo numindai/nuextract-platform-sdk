@@ -14,7 +14,7 @@ from __future__ import annotations
 import json
 import pprint
 import re  # noqa: F401
-from typing import Any, ClassVar, Dict, List, Optional, Set
+from typing import Annotated, Any, ClassVar, Dict, List, Optional, Set, Union
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from pydantic_core import to_jsonable_python
@@ -31,7 +31,20 @@ class ConfidenceSettings(BaseModel):
         description="Preferred document modality: image, text, or image_and_text. Falls back to the available modalities when the preferred kind is absent.",
         alias="preferredModality",
     )
-    __properties: ClassVar[List[str]] = ["preferredModality"]
+    confidence_recalibration_temperature: Optional[
+        Union[
+            Annotated[float, Field(le=10.0, strict=True, gt=0.0)],
+            Annotated[int, Field(le=10, strict=True, gt=0)],
+        ]
+    ] = Field(
+        default=None,
+        description="Must be greater than 0 and at most 10. The default (1.0) leaves scores unchanged. Lower values move scores toward 0.5 and higher values push them toward 0 or 1.",
+        alias="confidenceRecalibrationTemperature",
+    )
+    __properties: ClassVar[List[str]] = [
+        "preferredModality",
+        "confidenceRecalibrationTemperature",
+    ]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -82,5 +95,12 @@ class ConfidenceSettings(BaseModel):
         if not isinstance(obj, dict):
             return cls.model_validate(obj)
 
-        _obj = cls.model_validate({"preferredModality": obj.get("preferredModality")})
+        _obj = cls.model_validate(
+            {
+                "preferredModality": obj.get("preferredModality"),
+                "confidenceRecalibrationTemperature": obj.get(
+                    "confidenceRecalibrationTemperature"
+                ),
+            }
+        )
         return _obj

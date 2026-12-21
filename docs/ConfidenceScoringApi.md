@@ -13,7 +13,9 @@ Method | HTTP request | Description
 
 Retrieve a completed confidence job's scores, input/output/total token counts, aggregate log probability
 and probability, finish reason and model. Scores mirror the extraction tree, with generated
-array missing-item scores. A pending or running job returns `400` with `JobNotCompleted`.
+list completeness scores. `outputProb` is the geometric mean of the recalibrated scores.
+`logprobs` is the sum of the original marker log probabilities.
+A pending or running job returns `400` with `JobNotCompleted`.
 Failed, timed-out and canceled jobs use the common job errors.
 
 
@@ -106,6 +108,7 @@ Send multipart `file`, a JSON `parameters` part, optional `rasterizationDPI` and
 and optional repeated `exampleFiles` parts. The `parameters.exampleExtractions` array contains extraction objects,
 one per example file in the same order. No example selection is performed.
 The optional `parameters.settings.preferredModality` selects document content in the same way as extraction.
+Optional `parameters.settings.confidenceRecalibrationTemperature` adjusts each score before aggregation (`0 < t <= 10`, default 1).
 
 ```json
 {"template":{"total":"string"},"extraction":{"total":"120 €"},"instructions":"Read the total.","exampleExtractions":[{"total":"50 €"}]}

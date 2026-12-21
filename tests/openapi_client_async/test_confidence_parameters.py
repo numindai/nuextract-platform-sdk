@@ -44,7 +44,8 @@ class TestConfidenceParameters(unittest.TestCase):
                         result = { }, )
                     ],
                 settings = numind.models.confidence_settings.ConfidenceSettings(
-                    preferred_modality = '', )
+                    preferred_modality = '', 
+                    confidence_recalibration_temperature = 0.0, )
             )
         else:
             return ConfidenceParameters(

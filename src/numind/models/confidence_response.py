@@ -37,7 +37,7 @@ class ConfidenceResponse(BaseModel):
         Annotated[float, Field(le=1.0, strict=True, ge=0.0)],
         Annotated[int, Field(le=1, strict=True, ge=0)],
     ] = Field(
-        description="Geometric mean of the original confidence marker probabilities.",
+        description="Geometric mean of the recalibrated leaf scores, including list completeness scores.",
         alias="outputProb",
     )
     finish_reason: StrictStr = Field(alias="finishReason")

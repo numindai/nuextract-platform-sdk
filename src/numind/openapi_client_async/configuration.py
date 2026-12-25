@@ -15,11 +15,24 @@ import http.client as httplib
 import logging
 import sys
 from logging import FileHandler
-from typing import Any, ClassVar, Dict, List, Literal, Optional, TypedDict, Union
+from typing import (
+    TYPE_CHECKING,
+    Any,
+    ClassVar,
+    Dict,
+    List,
+    Literal,
+    Optional,
+    TypedDict,
+    Union,
+)
 
 import aiohttp
-import aiohttp_retry
 from typing_extensions import NotRequired, Self
+
+if TYPE_CHECKING:
+    import aiohttp_retry
+
 
 JSON_SCHEMA_VALIDATION_KEYWORDS = {
     "multipleOf",
@@ -204,7 +217,7 @@ class Configuration:
         server_operation_variables: Optional[Dict[int, ServerVariablesT]] = None,
         ignore_operation_servers: bool = False,
         ssl_ca_cert: Optional[str] = None,
-        retries: Optional[Union[int, aiohttp_retry.RetryOptionsBase]] = None,
+        retries: Optional[Union[int, "aiohttp_retry.RetryOptionsBase"]] = None,
         trace_configs: Optional[List[aiohttp.TraceConfig]] = None,
         tcp_connector_limit_per_host: Optional[int] = None,
         client_session_kwargs: Optional[Dict[str, Any]] = None,

@@ -40,6 +40,13 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "BadRequestException",
+    "NotFoundException",
+    "UnauthorizedException",
+    "ForbiddenException",
+    "ServiceException",
+    "ConflictException",
+    "UnprocessableEntityException",
     "BoundingBox",
     "ConfidenceExample",
     "ConfidenceParameters",
@@ -145,6 +152,15 @@ from numind.exceptions import ApiValueError as ApiValueError
 from numind.exceptions import ApiKeyError as ApiKeyError
 from numind.exceptions import ApiAttributeError as ApiAttributeError
 from numind.exceptions import ApiException as ApiException
+from numind.exceptions import BadRequestException as BadRequestException
+from numind.exceptions import NotFoundException as NotFoundException
+from numind.exceptions import UnauthorizedException as UnauthorizedException
+from numind.exceptions import ForbiddenException as ForbiddenException
+from numind.exceptions import ServiceException as ServiceException
+from numind.exceptions import ConflictException as ConflictException
+from numind.exceptions import (
+    UnprocessableEntityException as UnprocessableEntityException,
+)
 
 # import models into sdk package
 from numind.models.bounding_box import BoundingBox as BoundingBox
